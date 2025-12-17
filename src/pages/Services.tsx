@@ -9,38 +9,38 @@ export default function Services({ onNavigate }: ServicesProps) {
     {
       id: '01',
       title: 'Interior Architecture',
-      description: 'Structural planning, spatial reconfiguration, and technical detailing for residential and commercial renovations.',
-      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800',
+      description: 'Comprehensive interior design from concept boards to final installation, curated to reflect your unique narrative.',
+      image: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=900&auto=format&fit=crop',
     },
     {
       id: '02',
-      title: 'Full Home Design',
-      description: 'Comprehensive interior design from concept boards to final installation, curated to reflect your unique narrative.',
-      image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800',
+      title: 'Modular Kitchens',
+      description: 'Custom-fitted kitchen layouts that balance functional intelligence with aesthetic warmth, creating the perfect heart for your home.',
+      image: 'https://images.unsplash.com/photo-1674316425776-26dbf1a368eb?q=80&w=1925&auto=format&fit=crop',
     },
     {
       id: '03',
       title: 'Lighting Design',
       description: 'Atmospheric lighting plans that define the mood, combining architectural fixtures with decorative statement pieces.',
-      image: 'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&q=80&w=800',
+      image: 'https://plus.unsplash.com/premium_photo-1681113076872-c74b8926e70c?w=900&auto=format&fit=crop',
     },
     {
       id: '04',
       title: 'Bespoke Furniture',
       description: 'Custom cabinetry, millwork, and furniture design tailored specifically to the dimensions and style of your space.',
-      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800',
+      image: 'https://i.pinimg.com/1200x/c7/58/01/c758011f68c6d5059fc13097a3d54f3f.jpg',
     },
     {
       id: '05',
       title: 'Space Planning',
       description: 'Strategic layout design that optimizes flow and functionality, ensuring every square foot serves a purpose.',
-      image: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=800',
+      image: 'https://i.pinimg.com/1200x/18/9c/64/189c6403140f0462bc1f3a2de095feae.jpg',
     },
     {
       id: '06',
       title: 'Styling & Art Curation',
       description: 'The finishing touches. We source unique art, artifacts, and textiles to bring warmth and character to the home.',
-      image: 'https://images.unsplash.com/photo-1582201968431-a0594192518e?auto=format&fit=crop&q=80&w=800',
+      image: '/images/artcuration.jpeg',
     },
   ];
 

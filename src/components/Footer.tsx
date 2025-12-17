@@ -41,11 +41,12 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-body text-xs font-semibold tracking-[0.2em] uppercase mb-6">Contact</h4>
             <div className="space-y-4 text-sm font-body font-light">
-              <a href="tel:+15551234567" className="flex items-start gap-3 hover:text-white transition-colors">
+              <a href="tel:+919024751178" className="flex items-start gap-3 hover:text-white transition-colors">
                 <Phone size={16} className="mt-1 text-amber-600" />
-                <span>+91 9024751178 / 8824417755 </span>
+                <span>+91 9024751178 </span>
+                <span>+91 8824417755 </span>
               </a>
-              <a href="mailto:hello@atelier.com" className="flex items-start gap-3 hover:text-white transition-colors">
+              <a href="mailto:thecraftings2024@gmail.com" className="flex items-start gap-3 hover:text-white transition-colors">
                 <Mail size={16} className="mt-1 text-amber-600" />
                 <span>thecraftings2024@gmail.com</span>
               </a>

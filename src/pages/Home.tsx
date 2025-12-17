@@ -309,7 +309,7 @@ const SelectedWorks = () => {
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Commercial</span>
             <h3 className="font-heading text-white text-4xl mt-3 mb-6">The 17:17 Store</h3>
             <p className="font-body text-[#CBD2A4]/70 leading-relaxed mb-8 max-w-md">
-              A study in contrast and texture. This project involved transforming a downtown loft into a sanctuary of dark stone, warm wood, and filtered light.
+              From blank canvas to vintage chic. This transformation started from the ground up with essential civil work and deep dives into multiple moodboards. We took a unique approach by using the boutique’s own fabrics for the interior styling, weaving the brand's identity directly into the room. <br/>By upgrading the floors and walls and installing grand, sweeping curtains, we successfully tricked the eye making the space feel significantly larger and more majestic. The result is a grand, vintage inspired home for fashion.
             </p>
             <button className="flex items-center gap-2 text-sm border-b border-[#CBD2A4]/20 text-[#CBD2A4] pb-1 transition-all hover:border-[#829056]">
               <span className="hover:text-[#829056] flex items-center gap-2 transition-colors">
@@ -330,9 +330,19 @@ const SelectedWorks = () => {
           <motion.div variants={fadeInUp} className="order-2 md:order-1 md:pr-8 md:text-right flex flex-col items-start md:items-end">
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Residential</span>
             <h3 className="font-heading text-white text-4xl mt-3 mb-6">The Mathur's Apartment</h3>
-            <p className="font-body text-[#CBD2A4]/70 leading-relaxed mb-8 max-w-md">
-              Designed to evoke the feeling of an ancient apothecary. We utilized raw plaster and reclaimed oak to create a tactile retail experience.
-            </p>
+            <p className="text-justify font-body text-[#CBD2A4]/70 leading-relaxed mb-8 max-w-md">
+  Welcome to The Mathur's Apartment, a 3BHK where we ditched the "standard" look for 100% custom design.
+  <br />
+
+  <strong className="text-[#CBD2A4]">The Vibe:</strong> Earthy and textured, featuring different limestone finishes on the walls and one of a kind furniture.
+  <br />
+
+  <strong className="text-[#CBD2A4]">The Passage:</strong> The lobby sets a nostalgic tone with tinted mirrors and beautiful hanging lights, personalized with the family's own photographs for a warm, vintage touch.
+  <br />
+  <strong className="text-[#CBD2A4]">The Request:</strong> A special demand for the daughter’s room—we delivered a vibrant, pink themed haven designed just for her.
+  <br />
+  <strong className="text-[#CBD2A4]">The Escape:</strong> The balcony features a custom open bar blending rustic stone walls with eco friendly bamboo and cane furniture.
+</p>
             <button className="flex items-center gap-2 text-sm border-b border-[#CBD2A4]/20 text-[#CBD2A4] pb-1 transition-all hover:border-[#829056]">
               <span className="hover:text-[#829056] flex items-center gap-2 transition-colors">
                  Explore Project <ArrowUpRight size={16} />

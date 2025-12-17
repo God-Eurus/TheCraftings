@@ -38,14 +38,11 @@ export default function About({ onNavigate }: AboutProps) {
             <h2 className="font-heading text-4xl mb-8 text-white">Legacy & Vision</h2>
             <div className="space-y-6 text-[#CBD2A4]/80 font-body font-light leading-loose text-sm md:text-base text-justify">
               <p>
-                Founded in 2010, <span className="text-white font-medium">The Craftings</span> emerged from a passion for creating spaces that
+                Founded in 2023, <span className="text-white font-medium">The Craftings</span> emerged from a passion for creating spaces that
                 transcend trends. What began as an intimate studio has evolved into an award-winning design firm serving a global clientele who value discretion and detail.
               </p>
               <p>
-                We believe that exceptional design is born from the intersection of artistry,
-                functionality, and a deep understanding of the human narrative. Every project is an
-                opportunity to craft environments that enhance daily life while reflecting the
-                unique personality of those who inhabit them.
+                he story of The Craftings is one of evolution. It began long before its official launch in 2023, rooted in the mother’s lifelong, instinctive eye for spatial planning. This legacy was later codified by the daughter’s academic pursuit of Interior Design. Today, the studio stands as a testament to this symbiosis, envisioning a future where every project benefits from the balance of learned heritage and contemporary innovation.
               </p>
               {/* Border: #829056 */}
               <div className="border-l border-[#829056] pl-6 py-2 mt-6">
@@ -62,7 +59,7 @@ export default function About({ onNavigate }: AboutProps) {
             <div className="absolute top-4 -right-4 w-full h-full border border-[#829056]/30 z-0 hidden md:block transition-transform duration-700 group-hover:translate-x-2 group-hover:-translate-y-2"></div>
             <div className="relative z-10 aspect-[4/5] overflow-hidden bg-black/20">
                 <img
-                src="https://images.pexels.com/photos/1571453/pexels-photo-1571453.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                src="https://plus.unsplash.com/premium_photo-1681584472338-445195d3e4e7?q=80&w=987&auto=format&fit=crop"
                 alt="Studio"
                 className="w-full h-full object-cover opacity-90 transition-transform duration-1000 group-hover:scale-105"
                 />
@@ -109,10 +106,11 @@ export default function About({ onNavigate }: AboutProps) {
             <h2 className="font-heading text-4xl mb-8 text-white">Nitya Kabra / Archana Kabra</h2>
             
             <p className="text-[#CBD2A4]/80 leading-relaxed mb-6 font-body font-light text-sm md:text-base">
-              A mother and daughter turned their shared passion for interior design into a thriving venture when they decided to start their own firm. 
-              What began as casual creativity at home rearranging spaces, choosing colours, and crafting 
-              decor slowly grew into a dream they both wanted to pursue professionally. 
-            </p>
+  Design has always been the language of their home. While the mother spent years mastering the art of 
+  interiors through pure passion and experience, the daughter turned that legacy into a profession with a formal education. 
+  In 2023, they joined forces to launch <strong className="text-[#CBD2A4]">The Craftings. </strong> 
+  Together, the duo merged decades of instinctive style with technical expertise to create spaces that are truly crafted for you.
+</p>
             <p className="text-[#CBD2A4]/80 leading-relaxed mb-10 font-body font-light text-sm md:text-base">
                Combining the mother’s experience and practical wisdom with the daughter’s fresh perspective and modern design sense, they built a brand rooted in trust, 
                creativity, and a deep understanding of how a space should feel. Together, they transformed their bond into a 
@@ -122,7 +120,7 @@ export default function About({ onNavigate }: AboutProps) {
             <div className="relative p-8 border border-[#CBD2A4]/10 bg-[#CBD2A4]/[0.02]">
                <Quote className="absolute top-4 left-4 text-[#829056]/30 w-8 h-8" />
                <p className="text-[#CBD2A4] font-heading text-xl italic relative z-10 text-center">
-                 "Interior design is much like a perfect martini: it requires the right balance of ingredients, a touch of chill, and an immaculate presentation."
+                 "Design is not merely about decoration; it is the thoughtful curation of a lifestyle, creating spaces that resonate with clarity, comfort, and timeless elegance."
                </p>
             </div>
           </div>
