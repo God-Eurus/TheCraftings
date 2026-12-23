@@ -32,3 +32,9 @@ export const settle = {
   hidden: { scale: 1.2 },
   visible: { scale: 1, transition: { duration: 1.4, ease } },
 } as const;
+
+// Uncovers a photo from the bottom up, like a blind being raised
+export const unveil = {
+  hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
+  visible: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease } },
+} as const;

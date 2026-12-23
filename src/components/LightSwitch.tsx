@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { reveal } from '../reveal';
 
 // x and y are fractions of the full 9:16 photo; place is where the note opens
 const DETAILS = [
@@ -28,12 +30,12 @@ export default function LightSwitch() {
 
       <div className="relative grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-6 md:gap-x-12 gap-y-3 px-6 md:px-12 pt-6 md:pt-10 pb-20 md:pb-12 split:flex split:flex-col split:items-start split:justify-between split:gap-4 split:pt-24 split:pb-8 lg:pl-16">
         <div className="contents split:block">
-          <h2 className="col-start-2 row-start-1 font-heading text-title text-white">
+          <motion.h2 {...reveal} className="col-start-2 row-start-1 font-heading text-title text-white">
             Light changes <br />everything
-          </h2>
-          <p className="col-start-2 row-start-2 split:mt-5 font-body text-copy text-[#CBD2A4] max-w-md">
+          </motion.h2>
+          <motion.p {...reveal} className="col-start-2 row-start-2 split:mt-5 font-body text-copy text-[#CBD2A4] max-w-md">
             We plan the lighting along with the furniture, so a room works in the day and glows at night.
-          </p>
+          </motion.p>
         </div>
 
         <div className="col-start-1 row-start-1 row-span-2 flex flex-col items-center split:flex-row gap-3 split:gap-6">
@@ -62,7 +64,7 @@ export default function LightSwitch() {
                 {/* Pilot light that helps you find a real switch in the dark */}
                 <span
                   className={`absolute left-1/2 top-6 h-1 w-2.5 -translate-x-1/2 rounded-full transition-all duration-300 ${
-                    on ? 'bg-[#a89f8c]' : 'bg-[#ff6a3d] shadow-[0_0_10px_3px_rgba(255,106,61,0.75)]'
+                    on ? 'bg-[#a89f8c]' : 'motion-safe:animate-pulse bg-[#ff6a3d] shadow-[0_0_10px_3px_rgba(255,106,61,0.75)]'
                   }`}
                 />
               </span>

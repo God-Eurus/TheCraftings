@@ -13,12 +13,15 @@ const WhatsAppButton = () => {
         flex items-center justify-center
         shadow-xl
         z-50
+        transition-transform hover:scale-110 active:scale-95
       "
     >
+      {/* Three soft pulses after the page loads, then still */}
+      <span className="absolute inset-0 rounded-full bg-[#25D366] motion-safe:animate-ping [animation-delay:2s] [animation-iteration-count:3]" aria-hidden />
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
         alt="WhatsApp"
-        className="w-8 h-8"
+        className="relative w-8 h-8"
       />
     </a>
   );
