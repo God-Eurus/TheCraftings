@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
-import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, AnimatePresence, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import Hero from '../components/Hero';
 import LightSwitch from '../components/LightSwitch';
+import { reveal, rise, sequence, unveil } from '../reveal';
 
 interface HomeProps {
   onNavigate: (page: string) => void;
@@ -34,29 +35,45 @@ const staggerContainer = {
   }
 };
 
-// Media is uncovered from the bottom up, like a blind being raised
-const unveil: Variants = {
-  hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
-  visible: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }
-};
-
 const AtelierPage = ({ onNavigate }: HomeProps) => {
   return (
-    <MotionConfig reducedMotion="user">
     <div className="bg-[#1c1812] min-h-screen font-sans text-[#CBD2A4] overflow-x-hidden selection:bg-[#829056] selection:text-white">
       
 
       <Hero onNavigate={onNavigate} />
       <LightSwitch />
+      <ScrollStrip />
       <ServicesSection />
       <SelectedWorks onNavigate={onNavigate} />
       <ProcessSection />
     </div>
-    </MotionConfig>
   );
 };
 
 /* --- SUB-COMPONENTS --- */
+
+const strip = ['Interior Architecture', 'Modular Kitchens', 'Lighting Design', 'Bespoke Furniture', 'Space Planning', 'Styling & Art Curation'];
+
+// A line of services that slides sideways as the page scrolls, and rests when it does
+const ScrollStrip = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const calm = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const x = useTransform(scrollYProgress, [0, 1], calm ? ['0%', '0%'] : ['0%', '-35%']);
+
+  return (
+    <div ref={ref} className="overflow-hidden border-b border-[#CBD2A4]/15 py-6 lg:py-8" aria-hidden>
+      <motion.div style={{ x }} className="flex w-max font-heading italic text-heading text-[#CBD2A4]/70 whitespace-nowrap">
+        {[...strip, ...strip].map((word, i) => (
+          <span key={i} className="flex items-center">
+            {word}
+            <span className="mx-6 lg:mx-10 w-1.5 h-1.5 rounded-full bg-[#829056]" />
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
 
 const services = [
   {
@@ -89,11 +106,11 @@ const ServicesSection = () => {
     <section className="py-24 lg:py-32 px-6 lg:px-16 max-w-7xl mx-auto">
       <div className="grid lg:grid-cols-[1fr_24rem] gap-16 xl:gap-24">
         <div className="flex flex-col justify-between gap-10">
-          <h2 className="font-heading text-title text-white">Design Disciplines</h2>
+          <motion.h2 {...reveal} className="font-heading text-title text-white">Design Disciplines</motion.h2>
           {/* On desktop the rows share any spare height, so the list ends level with the photo even when all are closed */}
-          <div onMouseLeave={() => setHovered(null)} className="lg:grow lg:flex lg:flex-col">
+          <motion.div {...sequence} onMouseLeave={() => setHovered(null)} className="lg:grow lg:flex lg:flex-col">
             {services.map((service, idx) => (
-              <div key={service.title} onMouseEnter={() => setHovered(idx)} className="border-t border-[#CBD2A4]/15 last:border-b lg:grow lg:flex lg:flex-col lg:justify-center">
+              <motion.div key={service.title} variants={rise} onMouseEnter={() => setHovered(idx)} className="border-t border-[#CBD2A4]/15 last:border-b lg:grow lg:flex lg:flex-col lg:justify-center">
                 <h3>
                   <button
                     onClick={() => setOpen(open === idx ? null : idx)}
@@ -129,12 +146,13 @@ const ServicesSection = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
-        <div className="hidden lg:block relative min-h-[30rem] overflow-hidden" aria-hidden>
+        <motion.div {...sequence} className="hidden lg:block relative min-h-[30rem]" aria-hidden>
+          <motion.div variants={unveil} className="absolute inset-0 overflow-hidden">
           {services.map((service, idx) => (
             <img
               key={service.image}
@@ -146,17 +164,35 @@ const ServicesSection = () => {
               }`}
             />
           ))}
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
 };
 
 const stats = [
-  { number: '25+', label: 'Projects Completed' },
-  { number: '6+', label: 'Years Experience' },
-  { number: '98%', label: 'Client Satisfaction' },
+  { number: 25, unit: '+', label: 'Projects Completed' },
+  { number: 6, unit: '+', label: 'Years Experience' },
+  { number: 98, unit: '%', label: 'Client Satisfaction' },
 ];
+
+// Counts up from zero the first time it is seen
+const CountUp = ({ to, unit }: { to: number; unit: string }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true });
+  const calm = useReducedMotion();
+  const value = useMotionValue(calm ? to : 0);
+  const text = useTransform(value, (v) => `${Math.round(v)}${unit}`);
+
+  useEffect(() => {
+    if (!seen || calm) return;
+    const count = animate(value, to, { duration: 1.6, ease: 'easeOut' });
+    return () => count.stop();
+  }, [seen, calm, to, value]);
+
+  return <motion.span ref={ref}>{text}</motion.span>;
+};
 
 const SelectedWorks = ({ onNavigate }: HomeProps) => {
   return (
@@ -273,10 +309,10 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
           variants={fadeInUp}
           className="grid grid-cols-3 gap-4 md:gap-12 mt-20 md:mt-24 pt-10 border-t border-[#CBD2A4]/15 text-center"
         >
-          {stats.map(({ number, label }) => (
+          {stats.map(({ number, unit, label }) => (
             <div key={label} className="flex flex-col-reverse gap-2">
               <dt className="font-body text-xs md:text-sm text-[#CBD2A4]/70">{label}</dt>
-              <dd className="font-heading lining-nums text-title text-white">{number}</dd>
+              <dd className="font-heading lining-nums text-title text-white"><CountUp to={number} unit={unit} /></dd>
             </div>
           ))}
         </motion.dl>
@@ -315,7 +351,7 @@ const ProcessSection = () => {
 
   return (
     <section className="py-24 lg:py-32 max-w-7xl mx-auto px-6 lg:px-16">
-      <h2 className="font-heading lining-nums text-white text-title mb-14 md:mb-20">The Methodology</h2>
+      <motion.h2 {...reveal} className="font-heading lining-nums text-white text-title mb-14 md:mb-20">The Methodology</motion.h2>
       <div ref={list} className="relative">
         <div className="absolute left-[7px] top-2 bottom-0 w-px md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:w-auto md:h-px bg-[#CBD2A4]/20">
           <motion.div style={{ scaleX: scrollYProgress }} className="hidden md:block h-full bg-[#CBD2A4] origin-left" />

@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
+import { motion, useScroll } from 'framer-motion';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
+import { SnowBank } from './Christmas';
+import { isChristmas } from '../christmas';
 
 // 1. Define the Prop Types here
 interface NavigationProps {
@@ -11,6 +14,7 @@ interface NavigationProps {
 const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +56,9 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
   return (
     <>
 
-      <nav
+      {/* layoutRoot: the bar is fixed, so the gliding underline must ignore page scroll */}
+      <motion.nav
+        layoutRoot
         className={`fixed w-full top-0 left-0 right-0 z-[60] transition-all duration-300 ease-in-out px-6 lg:px-16 
           ${isScrolled ? 'py-4' : 'py-6'}
           ${isScrolled && !isMobileMenuOpen ? 'bg-stone-950/80 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}
@@ -78,7 +84,9 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
                 `}
               >
                 {item}
-                <span className={`absolute bottom-0 left-0 h-[1px] bg-amber-400 transition-all duration-300 ${currentPage === item ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                {currentPage === item
+                  ? <motion.span layoutId="nav-underline" transition={{ duration: 0.4, ease: 'easeOut' }} className="absolute bottom-0 left-0 w-full h-px bg-amber-400" />
+                  : <span className="absolute bottom-0 left-0 w-0 h-px bg-amber-400 transition-all duration-300 group-hover:w-full" />}
               </button>
             ))}
           </div>
@@ -105,7 +113,13 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
             <span className={`absolute left-2.5 right-2.5 top-1/2 h-0.5 -mt-px rounded bg-current transition-transform duration-300 ${isMobileMenuOpen ? '-rotate-45' : 'translate-y-1'}`} />
           </button>
         </div>
-      </nav>
+        {/* How far down the page you are */}
+        <motion.span
+          style={{ scaleX: scrollYProgress }}
+          className={`absolute bottom-0 inset-x-0 h-0.5 bg-[#a3b36d] origin-left ${isMobileMenuOpen ? 'invisible' : ''}`}
+          aria-hidden
+        />
+      </motion.nav>
 
       {/* Mobile menu: unrolls from the top, under the bar. Kept outside <nav>, whose blur would trap a fixed child */}
       <div
@@ -114,7 +128,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
           transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none
           ${isMobileMenuOpen ? '[clip-path:inset(0)]' : 'invisible [clip-path:inset(0_0_100%_0)]'}`}
       >
-        <ul>
+        <ul className={isChristmas ? 'pb-[5.5rem]' : ''}>
           {navItems.map((item, i) => {
             const current = currentPage === item;
             return (
@@ -137,7 +151,12 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
           })}
         </ul>
 
-        <div className="mt-auto pt-10 font-body text-sm">
+        <div
+          className={`mt-auto font-body text-sm ${isChristmas
+            ? `relative -mx-6 -mb-8 px-6 pt-5 pb-8 bg-[#2e281c] transition-transform duration-700 motion-reduce:transition-none ${isMobileMenuOpen ? '' : 'translate-y-16'}`
+            : 'pt-10'}`}
+        >
+          {isChristmas && <SnowBank color="#2e281c" scale={1.4} />}
           <button
             onClick={() => goTo('Contact')}
             className="w-full py-4 rounded-full bg-[#CBD2A4] text-[#1c1812] font-semibold active:bg-white transition-colors"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -8,6 +8,8 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import WhatsAppButton from "./components/WhatsAppButton";
+import { Snow } from './components/Christmas';
+import { isChristmas } from './christmas';
 
 // Routes live in the URL hash: #Services, #Portfolio/2
 const getRoute = () => window.location.hash.slice(1) || 'Home';
@@ -48,18 +50,24 @@ function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#1c1812]">
       <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
       
       <main>
-        <MotionConfig reducedMotion="user">{renderPage()}</MotionConfig>
+        {/* Each page fades in. Opacity only: moving this wrapper would shift the cards that stick inside it */}
+        <motion.div key={currentPage} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+          {renderPage()}
+        </motion.div>
       </main>
       
       {/* Placed here so it renders on every page */}
       <WhatsAppButton />
       
       <Footer />
+      {isChristmas && <Snow />}
     </div>
+    </MotionConfig>
   );
 }
 
