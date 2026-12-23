@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -8,12 +8,25 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import WhatsAppButton from "./components/WhatsAppButton";
 
+// Routes live in the URL hash: #Services, #Portfolio/2
+const getRoute = () => window.location.hash.slice(1) || 'Home';
+
 function App() {
-  const [currentPage, setCurrentPage] = useState('Home');
+  const [route, setRoute] = useState(getRoute);
+  const [currentPage, projectId] = route.split('/');
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setRoute(getRoute());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const handleNavigate = (page: string) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.location.hash = page;
+    window.scrollTo(0, 0);
   };
 
   const renderPage = () => {
@@ -21,7 +34,7 @@ function App() {
       case 'Home':
         return <Home onNavigate={handleNavigate} />;
       case 'Portfolio':
-        return <Portfolio onNavigate={handleNavigate} />;
+        return <Portfolio projectId={projectId} onNavigate={handleNavigate} />;
       case 'Services':
         return <Services onNavigate={handleNavigate} />;
       case 'About':
@@ -34,7 +47,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#1c1812]">
       <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
       
       <main>
