@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // 1. Define the Prop Types here
@@ -34,11 +34,6 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
 
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
-        .font-heading { font-family: 'Cormorant Garamond', serif; }
-        .font-body { font-family: 'Montserrat', sans-serif; }
-      `}</style>
 
       <nav
         className={`fixed w-full top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out px-6 lg:px-16 
@@ -61,7 +56,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
           </button>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-10">
             {navItems.map((item) => (
               <button
                 key={item}
@@ -77,7 +72,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <button 
               onClick={() => onNavigate('Contact')}
               className="bg-amber-600/20 hover:bg-amber-600 text-amber-100 hover:text-white border border-amber-600/50 px-6 py-2 rounded-full text-xs font-body font-medium tracking-wide transition-all duration-300 backdrop-blur-sm"
@@ -89,8 +84,9 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-stone-200 hover:text-amber-400 transition-colors z-50 p-2 relative"
+            className="lg:hidden text-stone-200 hover:text-amber-400 transition-colors z-50 p-2 relative"
             aria-label="Toggle Menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -102,8 +98,8 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
             fixed top-0 left-0 w-full h-[100dvh] bg-stone-950 z-40 
             flex flex-col items-center 
             justify-start pt-32 gap-8 
-            transition-transform duration-500 ease-in-out md:hidden overflow-y-auto
-            ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}
+            transition-all duration-500 ease-in-out lg:hidden overflow-y-auto
+            ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full invisible'}
           `}
         >
           {navItems.map((item) => (

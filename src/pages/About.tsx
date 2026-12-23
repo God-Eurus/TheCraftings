@@ -9,19 +9,13 @@ export default function About({ onNavigate }: AboutProps) {
     // Updated BG to #1c1812, Text to #CBD2A4, Selection to #829056
     <div className="w-full pt-24 min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
       
-      {/* Inject Fonts locally */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
-        .font-heading { font-family: 'Cormorant Garamond', serif; }
-        .font-body { font-family: 'Montserrat', sans-serif; }
-      `}</style>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
         
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-24 space-y-4">
           {/* Accent: #829056 */}
-          <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] font-bold">Est. 2010</span>
+          <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] font-bold">Est. 2023</span>
           <h1 className="font-heading text-5xl md:text-7xl text-white">The Craftings Story</h1>
           {/* Line: #829056 */}
           <div className="w-16 h-[1px] bg-[#829056]/50 my-6"></div>
@@ -36,13 +30,13 @@ export default function About({ onNavigate }: AboutProps) {
           {/* Text Content */}
           <div className="order-2 md:order-1">
             <h2 className="font-heading text-4xl mb-8 text-white">Legacy & Vision</h2>
-            <div className="space-y-6 text-[#CBD2A4]/80 font-body font-light leading-loose text-sm md:text-base text-justify">
+            <div className="space-y-6 text-[#CBD2A4]/80 font-body font-light leading-loose text-sm md:text-base">
               <p>
                 Founded in 2023, <span className="text-white font-medium">The Craftings</span> emerged from a passion for creating spaces that
                 transcend trends. What began as an intimate studio has evolved into an award-winning design firm serving a global clientele who value discretion and detail.
               </p>
               <p>
-                he story of The Craftings is one of evolution. It began long before its official launch in 2023, rooted in the mother’s lifelong, instinctive eye for spatial planning. This legacy was later codified by the daughter’s academic pursuit of Interior Design. Today, the studio stands as a testament to this symbiosis, envisioning a future where every project benefits from the balance of learned heritage and contemporary innovation.
+                The story of The Craftings is one of evolution. It began long before its official launch in 2023, rooted in the mother’s lifelong, instinctive eye for spatial planning. This legacy was later codified by the daughter’s academic pursuit of Interior Design. Today, the studio stands as a testament to this symbiosis, envisioning a future where every project benefits from the balance of learned heritage and contemporary innovation.
               </p>
               {/* Border: #829056 */}
               <div className="border-l border-[#829056] pl-6 py-2 mt-6">

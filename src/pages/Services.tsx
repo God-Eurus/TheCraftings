@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface ServicesProps {
   onNavigate: (page: string) => void;
@@ -48,19 +48,13 @@ export default function Services({ onNavigate }: ServicesProps) {
     // Updated BG to #1c1812, Text to #CBD2A4, Selection to #829056
     <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
       
-      {/* Inject Fonts locally */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap');
-        .font-heading { font-family: 'Cormorant Garamond', serif; }
-        .font-body { font-family: 'Montserrat', sans-serif; }
-      `}</style>
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 pb-16 lg:pt-36 lg:pb-24">
         
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           
           {/* LEFT COLUMN: Sticky Header Content */}
-          <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-24 h-fit">
+          <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 h-fit">
             {/* Changed accent text to #829056 */}
             <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] mb-6 block font-bold">
               Our Expertise
@@ -112,7 +106,7 @@ export default function Services({ onNavigate }: ServicesProps) {
           {/* RIGHT COLUMN: Grid of Services */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {services.map((service, index) => (
+              {services.map((service) => (
                 <div
                   key={service.id}
                   className={`
@@ -125,11 +119,10 @@ export default function Services({ onNavigate }: ServicesProps) {
                     <span className="font-body text-xs text-[#CBD2A4]/40 group-hover:text-[#829056] transition-colors font-bold">
                         {service.id}
                     </span>
-                    <ArrowUpRight size={18} className="text-[#CBD2A4]/20 group-hover:text-[#829056] transition-colors" />
                   </div>
 
                   {/* Image Container */}
-                  <div className="relative w-full aspect-[4/3] overflow-hidden mb-6 grayscale group-hover:grayscale-0 transition-all duration-700 ease-out bg-black/20">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden mb-6 [@media(hover:hover)]:grayscale group-hover:grayscale-0 transition-all duration-700 ease-out bg-black/20">
                     <img 
                       src={service.image} 
                       alt={service.title}

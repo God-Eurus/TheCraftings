@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Clock, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ArrowRight, ChevronDown } from 'lucide-react';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,29 +9,21 @@ export default function Contact() {
     projectType: '',
     message: '',
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // No backend: hand the enquiry to WhatsApp, where the visitor presses send.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
+    const text = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone || 'not given'}`,
+      `Project: ${formData.projectType}`,
+      '',
+      formData.message,
+    ].join('\n');
+    window.open(`https://wa.me/918824417755?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     setIsSubmitted(true);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      projectType: '',
-      message: '',
-    });
-
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 5000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -45,12 +37,6 @@ export default function Contact() {
     // Updated BG to #1c1812, Selection to #829056
     <div className="w-full pt-24 min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
       
-      {/* Inject Fonts locally */}
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
-        .font-heading { font-family: 'Cormorant Garamond', serif; }
-        .font-body { font-family: 'Montserrat', sans-serif; }
-      `}</style>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
         
@@ -85,7 +71,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-body text-xs uppercase tracking-widest text-[#CBD2A4]/60 mb-2">Email</h3>
-                  <a href="mailto:hello@atelier.com" className="font-heading text-xl text-white hover:text-[#829056] transition-colors">hello@craftings.com</a>
+                  <a href="mailto:thecraftings2024@gmail.com" className="font-heading lining-nums text-xl text-white hover:text-[#829056] transition-colors break-all">thecraftings2024@gmail.com</a>
                 </div>
               </div>
 
@@ -95,7 +81,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-body text-xs uppercase tracking-widest text-[#CBD2A4]/60 mb-2">Phone</h3>
-                  <a href="tel:+15551234567" className="font-heading text-xl text-white hover:text-[#829056] transition-colors">+91 9024751178</a>
+                  <a href="tel:+919024751178" className="font-heading lining-nums text-xl text-white hover:text-[#829056] transition-colors">+91 9024751178</a>
                 </div>
               </div>
 
@@ -185,6 +171,7 @@ export default function Contact() {
                 <label htmlFor="projectType" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
                   Project Interest *
                 </label>
+                <div className="relative">
                 <select
                   id="projectType"
                   name="projectType"
@@ -200,6 +187,8 @@ export default function Contact() {
                   <option value="kitchens" className="bg-[#1c1812] text-[#CBD2A4]">Modular Kitchens</option>
                   <option value="styling" className="bg-[#1c1812] text-[#CBD2A4]">Styling & Art Curation</option>
                 </select>
+                <ChevronDown size={18} className="absolute right-1 top-1/2 -translate-y-1/2 text-[#CBD2A4]/50 pointer-events-none" />
+                </div>
               </div>
 
               <div className="group">
@@ -221,24 +210,17 @@ export default function Contact() {
               {isSubmitted && (
                 <div className="bg-[#829056]/10 border border-[#829056]/50 text-[#829056] px-6 py-4 flex items-center gap-3">
                    <div className="w-2 h-2 bg-[#829056] rounded-full"></div>
-                   <p className="font-body text-sm">Thank you. We will be in touch shortly.</p>
+                   <p className="font-body text-sm">WhatsApp opened with your message. Press send there to reach us.</p>
                 </div>
               )}
 
               <button
                 type="submit"
-                disabled={isSubmitting}
                 // Updated Button: BG Sage, Text Dark #1c1812, Hover Accent #829056
-                className="w-full bg-[#CBD2A4] text-[#1c1812] px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-[#829056] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group shadow-lg"
+                className="w-full bg-[#CBD2A4] text-[#1c1812] px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-[#829056] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group shadow-lg"
               >
-                {isSubmitting ? (
-                  'Sending...'
-                ) : (
-                  <>
-                    Send Message
-                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                  </>
-                )}
+                Send on WhatsApp
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
           </div>
