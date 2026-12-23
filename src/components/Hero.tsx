@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls, type Variants } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -32,6 +32,20 @@ export default function Hero({ onNavigate }: { onNavigate: (page: string) => voi
     return () => intro.current?.stop();
   }, [reduceMotion, split]);
 
+  const range = useRef<HTMLInputElement>(null);
+  // Where a touch began, until it proves to be a sideways drag and not a scroll
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const moveTo = (value: number) => {
+    intro.current?.stop();
+    split.set(value);
+  };
+  const follow = (e: PointerEvent<HTMLDivElement>) => {
+    const { left, width } = e.currentTarget.getBoundingClientRect();
+    const value = Math.min(100, Math.max(0, ((e.clientX - left) / width) * 100));
+    moveTo(value);
+    if (range.current) range.current.value = String(value);
+  };
+
   return (
     // Fills the screen: the photo takes whatever height the text leaves
     <section className="flex flex-col h-screen supports-[height:100svh]:h-svh min-h-[36rem] pt-[76px]">
@@ -51,14 +65,32 @@ export default function Hero({ onNavigate }: { onNavigate: (page: string) => voi
             <ChevronRight size={18} className="-ml-0.5" />
           </span>
         </motion.div>
-        {/* An invisible native slider over the photo, so mouse, touch and arrow keys all work */}
-        <input
-          type="range"
-          defaultValue={50}
-          onChange={(e) => { intro.current?.stop(); split.set(Number(e.target.value)); }}
-          aria-label="Compare the sketch with the finished room"
-          className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize touch-pan-y"
-        />
+        {/* iPhones only drag a native slider by its thumb, so the whole photo follows the finger or mouse instead.
+            The hidden slider stays for arrow keys and screen readers. Swiping up or down still scrolls the page */}
+        <div
+          onPointerDown={(e) => {
+            if (e.pointerType === 'mouse') e.currentTarget.setPointerCapture(e.pointerId);
+            touch.current = e.pointerType === 'touch' ? { x: e.clientX, y: e.clientY } : null;
+          }}
+          onPointerMove={(e) => {
+            if (!(e.buttons & 1)) return;
+            const start = touch.current;
+            if (start && Math.abs(e.clientX - start.x) <= Math.abs(e.clientY - start.y)) return;
+            touch.current = null;
+            follow(e);
+          }}
+          onPointerUp={follow}
+          className="absolute inset-0 cursor-ew-resize touch-pan-y select-none"
+        >
+          <input
+            ref={range}
+            type="range"
+            defaultValue={50}
+            onChange={(e) => moveTo(Number(e.target.value))}
+            aria-label="Compare the sketch with the finished room"
+            className="absolute inset-0 w-full h-full opacity-0 pointer-events-none"
+          />
+        </div>
       </div>
 
       {/* Stacked on phones and upright tablets, one even row on desktop */}
