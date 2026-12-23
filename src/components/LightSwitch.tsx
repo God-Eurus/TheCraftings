@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 // x and y are fractions of the full 9:16 photo; place is where the note opens
 const DETAILS = [
-  { x: 0.8, y: 0.275, label: 'Cove lighting', text: 'Hidden in the ceiling edge, so you see the glow and not the source.', place: 'top-full right-0' },
-  { x: 0.56, y: 0.43, label: 'Fluted glass cabinet', text: 'Lit from inside, it softens what is stored behind it.', place: 'top-full left-1/2 -translate-x-1/2' },
-  { x: 0.8, y: 0.655, label: 'Curved chairs', text: 'Rounded backs that follow the line of the table.', place: 'bottom-full right-0' },
+  { x: 0.8, y: 0.275, label: 'Cove lighting', text: 'You see the glow, not the source.', place: 'top-full right-0' },
+  { x: 0.56, y: 0.43, label: 'Fluted glass cabinet', text: 'Lit from inside, soft from outside.', place: 'top-full left-1/2 -translate-x-1/2' },
+  { x: 0.8, y: 0.655, label: 'Curved chairs', text: 'Rounded backs that follow the table.', place: 'bottom-full right-0' },
 ];
 
 const Screw = ({ turn }: { turn: string }) => (
@@ -21,15 +21,20 @@ export default function LightSwitch() {
 
   return (
     // One screen tall. Photo on top on phones and upright tablets, beside the text from `split` up
-    <section className="relative isolate overflow-hidden bg-[#0c0a08] h-screen supports-[height:100svh]:h-svh min-h-[38rem] pt-[68px] split:pt-0 flex flex-col split:grid split:grid-cols-[minmax(0,1fr)_56%] split:grid-rows-[100%]">
+    <section className="relative isolate overflow-hidden bg-[#0c0a08] h-screen supports-[height:100svh]:h-svh min-h-[38rem] pt-[68px] split:pt-0 split:h-auto split:min-h-screen split:supports-[height:100svh]:min-h-svh flex flex-col split:grid split:grid-cols-[minmax(0,1fr)_60%]">
       {/* Light spilling out of the photo onto the wall beside it */}
       <div className={`absolute inset-0 -z-10 bg-[#3a2d1a] transition-opacity duration-700 ${lit}`} />
       <div className={`absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_60%_20%,rgba(255,200,110,0.35),transparent_60%)] transition-opacity duration-700 ${lit}`} />
 
-      <div className="relative grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-6 md:gap-x-12 gap-y-3 px-6 md:px-12 pt-6 md:pt-10 pb-20 md:pb-12 split:flex split:flex-col split:items-start split:justify-between split:gap-6 split:pt-24 split:pb-10 lg:pl-16 lg:pt-28 lg:pb-14">
-        <h2 className="col-start-2 row-start-1 font-heading text-3xl md:text-5xl leading-[1.05] text-white">
-          Light changes <br />everything
-        </h2>
+      <div className="relative grid grid-cols-[auto_1fr] grid-rows-[auto_1fr] gap-x-6 md:gap-x-12 gap-y-3 px-6 md:px-12 pt-6 md:pt-10 pb-20 md:pb-12 split:flex split:flex-col split:items-start split:justify-between split:gap-4 split:pt-24 split:pb-8 lg:pl-16">
+        <div className="contents split:block">
+          <h2 className="col-start-2 row-start-1 font-heading text-title text-white">
+            Light changes <br />everything
+          </h2>
+          <p className="col-start-2 row-start-2 split:mt-5 font-body text-copy text-[#CBD2A4] max-w-md">
+            We plan the lighting along with the furniture, so a room works in the day and glows at night.
+          </p>
+        </div>
 
         <div className="col-start-1 row-start-1 row-span-2 flex flex-col items-center split:flex-row gap-3 split:gap-6">
           <div
@@ -42,7 +47,7 @@ export default function LightSwitch() {
               aria-checked={on}
               aria-label="Dining room lights"
               onClick={() => setOn(!on)}
-              className="relative w-[52px] h-[84px] lg:w-[58px] lg:h-[94px] p-1 rounded-md bg-[#2b261d] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9),0_1px_0_#fff] [perspective:260px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#829056]"
+              className="relative w-[52px] h-[84px] p-1 rounded-md bg-[#2b261d] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9),0_1px_0_#fff] [perspective:260px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#829056]"
             >
               {/* Rocker: the pressed half falls into shade, the raised half catches light */}
               <span
@@ -64,12 +69,30 @@ export default function LightSwitch() {
             </button>
             <Screw turn="-rotate-[20deg]" />
           </div>
-          <p className="font-body text-sm text-[#CBD2A4]" aria-hidden>{on ? 'Lights on' : 'Flip the switch'}</p>
+          {/* Both captions share one cell, so changing them never moves the text beside the switch */}
+          <p className="grid text-center split:text-left font-body text-sm split:font-heading split:text-card text-[#CBD2A4]" aria-hidden>
+            <span className={`[grid-area:1/1] ${on ? 'invisible' : ''}`}>Flip the switch</span>
+            <span className={`[grid-area:1/1] ${on ? '' : 'invisible'}`}>Lights on</span>
+          </p>
         </div>
 
-        <p className="col-start-2 row-start-2 font-body text-sm md:text-base leading-relaxed text-[#CBD2A4] max-w-md">
-          We plan the lighting along with the furniture, so a room works in the day and glows at night.
-        </p>
+        {/* Lights up with the room; linked to the points on the photo. Smaller screens get the notes on the photo instead */}
+        <ul className="hidden split:block w-full max-w-md">
+          {DETAILS.map((d, i) => (
+            <li
+              key={d.label}
+              onMouseEnter={() => setDetail(i)}
+              onMouseLeave={() => setDetail(null)}
+              className="relative border-t border-[#CBD2A4]/20 py-2.5 font-body"
+            >
+              <span className={`absolute -top-px left-0 h-px w-full bg-[#f0d694] origin-left transition-transform duration-500 ${on && detail === i ? 'scale-x-100' : 'scale-x-0'}`} />
+              <div className={`transition-opacity duration-700 ${on ? 'opacity-100' : 'opacity-60'}`} style={{ transitionDelay: on ? `${400 + i * 150}ms` : '0ms' }}>
+                <p className="text-copy font-medium text-white">{d.label}</p>
+                <p className="text-sm text-[#CBD2A4] mt-0.5">{d.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="order-first split:order-none relative flex-1 min-h-0 overflow-hidden [container-type:size]">
@@ -98,8 +121,7 @@ export default function LightSwitch() {
             >
               <button
                 type="button"
-                aria-label={d.label}
-                aria-expanded={detail === i}
+                aria-label={`${d.label}: ${d.text}`}
                 onFocus={() => setDetail(i)}
                 onBlur={() => setDetail(null)}
                 onClick={() => setDetail(i)}
@@ -110,7 +132,7 @@ export default function LightSwitch() {
                 </span>
               </button>
               <div
-                className={`absolute ${d.place} w-56 p-4 bg-[#1c1812] font-body text-left transition-opacity duration-300 ${
+                className={`split:hidden absolute ${d.place} w-56 p-4 bg-[#1c1812] font-body text-left transition-opacity duration-300 ${
                   detail === i ? 'opacity-100' : 'opacity-0 invisible'
                 }`}
               >

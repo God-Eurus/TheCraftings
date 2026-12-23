@@ -12,7 +12,7 @@ const WhatsAppButton = () => {
         rounded-full
         flex items-center justify-center
         shadow-xl
-        z-[9999]
+        z-50
       "
     >
       <img

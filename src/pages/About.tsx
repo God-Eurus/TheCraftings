@@ -1,142 +1,152 @@
-import { ArrowRight, Quote } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { draw, reveal, rise, sequence, settle } from '../reveal';
 
-interface AboutProps {
-  onNavigate: (page: string) => void;
-}
+const facts = [
+  ['Principal Designers', 'Nitya Kabra\nArchana Kabra'],
+  ['Founded', '2023'],
+  ['Studio', 'Jaipur, Rajasthan'],
+];
 
-export default function About({ onNavigate }: AboutProps) {
+const principles = [
+  {
+    title: 'Timeless Elegance',
+    text: 'We design spaces that transcend fleeting trends, creating interiors that remain beautiful and relevant for decades.',
+    image: '/images/dining-lights-on.jpg',
+    alt: "Dining area in The Mathur's Apartment",
+  },
+  {
+    title: 'Functional Beauty',
+    text: 'Form and function are inseparable. Every design decision enhances both aesthetics and livability.',
+    image: '/images/IMG_3794.jpg',
+    alt: 'Reception counter at Scientific Agencies',
+  },
+  {
+    title: 'Personalized Approach',
+    text: 'Your vision guides our process. We listen, collaborate, and create spaces that are uniquely yours.',
+    image: '/images/IMG_3730.jpg',
+    alt: "Balcony with a neon sign in The Mathur's Apartment",
+  },
+];
+
+// Cards start left to right; inside each, the photo comes before the text
+const cardSteps = (i: number) => ({
+  hidden: {},
+  visible: { transition: { delayChildren: i * 0.15, staggerChildren: 0.15 } },
+});
+
+export default function About() {
+  const quote = useRef<HTMLElement>(null);
+  const calm = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: quote, offset: ['start end', 'end start'] });
+  const drift = useTransform(scrollYProgress, [0, 1], calm ? ['0%', '0%'] : ['-10%', '10%']);
+
   return (
-    // Updated BG to #1c1812, Text to #CBD2A4, Selection to #829056
-    <div className="w-full pt-24 min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
-      
+    <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
+      <Breadcrumbs current="About" />
+      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3 pb-24 font-body text-copy">
+        {/* Opening: same frame as the project pages, with the founders in place of the project */}
+        <motion.div {...sequence} className="grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
+          <header>
+            <motion.h1 variants={rise} className="font-heading text-display text-white">The Craftings Story</motion.h1>
+            <motion.p variants={rise} className="max-w-md mt-3 lg:mt-5">Creating spaces that inspire, endure, and transcend the ordinary.</motion.p>
+          </header>
+          <motion.div
+            variants={rise}
+            className="w-full overflow-hidden aspect-[4/5] md:aspect-square lg:aspect-[21/20] lg:max-h-[calc(100vh-11rem)] bg-white/5 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+          >
+            <motion.img
+              variants={settle}
+              src="/images/founders.jpeg"
+              alt="Nitya Kabra and Archana Kabra, the mother and daughter behind The Craftings"
+              className="w-full h-full object-cover object-[50%_45%]"
+            />
+          </motion.div>
+          <motion.dl {...sequence} className="lg:self-end text-sm border-b border-[#CBD2A4]/15">
+            {facts.map(([label, value]) => (
+              <motion.div key={label} variants={rise} className="relative flex justify-between gap-6 py-3 xl:py-5">
+                <dt className="text-[#CBD2A4]/70">
+                  <motion.span variants={draw} className="absolute top-0 inset-x-0 h-px bg-[#CBD2A4]/15 origin-left" aria-hidden />
+                  {label}
+                </dt>
+                <dd className="text-white text-right lining-nums whitespace-pre-line">{value}</dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
-        
-        {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-24 space-y-4">
-          {/* Accent: #829056 */}
-          <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] font-bold">Est. 2023</span>
-          <h1 className="font-heading text-5xl md:text-7xl text-white">The Craftings Story</h1>
-          {/* Line: #829056 */}
-          <div className="w-16 h-[1px] bg-[#829056]/50 my-6"></div>
-          {/* Text: #CBD2A4 */}
-          <p className="text-[#CBD2A4]/80 text-lg max-w-2xl font-body font-light leading-relaxed">
-            Creating spaces that inspire, endure, and transcend the ordinary.
-          </p>
-        </div>
-
-        {/* Section: Narrative */}
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center mb-32">
-          {/* Text Content */}
-          <div className="order-2 md:order-1">
-            <h2 className="font-heading text-4xl mb-8 text-white">Legacy & Vision</h2>
-            <div className="space-y-6 text-[#CBD2A4]/80 font-body font-light leading-loose text-sm md:text-base">
-              <p>
-                Founded in 2023, <span className="text-white font-medium">The Craftings</span> emerged from a passion for creating spaces that
-                transcend trends. What began as an intimate studio has evolved into an award-winning design firm serving a global clientele who value discretion and detail.
-              </p>
-              <p>
-                The story of The Craftings is one of evolution. It began long before its official launch in 2023, rooted in the mother’s lifelong, instinctive eye for spatial planning. This legacy was later codified by the daughter’s academic pursuit of Interior Design. Today, the studio stands as a testament to this symbiosis, envisioning a future where every project benefits from the balance of learned heritage and contemporary innovation.
-              </p>
-              {/* Border: #829056 */}
-              <div className="border-l border-[#829056] pl-6 py-2 mt-6">
-                 <p className="italic text-[#CBD2A4]">
-                    "We approach each project with fresh eyes, ensuring that no two spaces are ever the same."
-                 </p>
-              </div>
-            </div>
+        <motion.section {...sequence} className="mt-20 lg:mt-28 grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
+          <motion.h2 variants={rise} className="font-heading text-title text-white text-balance">Design has always been the language of their home.</motion.h2>
+          <div className="grid gap-5 md:grid-cols-2 md:gap-10 text-[#CBD2A4]/80">
+            <motion.p variants={rise}>
+              While the mother spent years mastering the art of interiors through pure passion and experience, the daughter
+              turned that legacy into a profession with a formal education. In 2023, they joined forces to launch The
+              Craftings, merging decades of instinctive style with technical expertise.
+            </motion.p>
+            <motion.p variants={rise}>
+              What began as an intimate studio has evolved into an award-winning design firm serving a global clientele who
+              value discretion and detail. It is a brand rooted in trust, creativity, and a deep understanding of how a
+              space should feel.
+            </motion.p>
           </div>
-          
-          {/* Image with Frame Effect */}
-          <div className="order-1 md:order-2 relative group">
-            {/* Frame Border: #829056 */}
-            <div className="absolute top-4 -right-4 w-full h-full border border-[#829056]/30 z-0 hidden md:block transition-transform duration-700 group-hover:translate-x-2 group-hover:-translate-y-2"></div>
-            <div className="relative z-10 aspect-[4/5] overflow-hidden bg-black/20">
-                <img
-                src="https://plus.unsplash.com/premium_photo-1681584472338-445195d3e4e7?q=80&w=987&auto=format&fit=crop"
-                alt="Studio"
-                className="w-full h-full object-cover opacity-90 transition-transform duration-1000 group-hover:scale-105"
-                />
-            </div>
-          </div>
-        </div>
+        </motion.section>
 
-        {/* Section: Philosophy (Architectural Grid) */}
-        {/* Contrast BG: #14110d (Slightly darker than main BG) */}
-        <div className="border-y border-[#CBD2A4]/10 bg-[#14110d] mb-32">
-          <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#CBD2A4]/10">
-            {[
-              { title: "Timeless Elegance", desc: "We design spaces that transcend fleeting trends, creating interiors that remain beautiful and relevant for decades." },
-              { title: "Functional Beauty", desc: "Form and function are inseparable. Every design decision enhances both aesthetics and livability." },
-              { title: "Personalized Approach", desc: "Your vision guides our process. We listen, collaborate, and create spaces that are uniquely yours." }
-            ].map((item, i) => (
-               <div key={i} className="p-10 lg:p-12 hover:bg-[#CBD2A4]/[0.02] transition-colors duration-300">
-                 {/* Number Accent: #829056 */}
-                 <span className="text-[#829056]/60 font-heading text-5xl mb-4 block font-bold">0{i+1}</span>
-                 <h3 className="font-heading text-2xl mb-4 text-white">{item.title}</h3>
-                 <p className="text-[#CBD2A4]/70 font-body text-sm font-light leading-relaxed">
-                   {item.desc}
-                 </p>
-               </div>
+        <section className="mt-20 lg:mt-28">
+          <motion.div {...reveal} className="md:flex md:items-end md:justify-between md:gap-12">
+            <h2 className="font-heading text-title text-white">What We Believe</h2>
+            <p className="max-w-sm mt-3 md:mt-0 text-[#CBD2A4]/80">
+              We approach each project with fresh eyes, ensuring that no two spaces are ever the same.
+            </p>
+          </motion.div>
+          <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-6 lg:gap-4">
+            {principles.map((item, i) => (
+              <motion.div key={item.title} {...sequence} variants={cardSteps(i)} className="group flex items-center gap-5 md:block">
+                <motion.div variants={rise} className="w-2/5 md:w-full shrink-0 aspect-[3/4] lg:aspect-[4/5] overflow-hidden bg-white/5">
+                  <motion.div variants={settle} className="w-full h-full">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+                    />
+                  </motion.div>
+                </motion.div>
+                <motion.div variants={rise} className="md:mt-5 md:pr-4">
+                  <h3 className="font-heading text-card text-white group-hover:text-[#a3b36d] transition-colors duration-300">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-[#CBD2A4]/80 mt-2">{item.text}</p>
+                </motion.div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Section: Founder */}
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center mb-32">
-           {/* Image */}
-          <div className="relative aspect-[3/4] overflow-hidden bg-black/20 group">
-            <img
-              src="/images/founders.jpeg"
-              alt="Nitya Kabra / Archana Kabra"
-              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-90"
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
-          </div>
+        <section ref={quote} className="relative isolate overflow-hidden mt-20 lg:mt-28 px-6 py-20 lg:py-28">
+          {/* Taller than the section, so it can drift behind the quote as the page scrolls */}
+          <motion.img style={{ y: drift }} src="/images/IMG_3733.jpg" alt="" loading="lazy" className="absolute inset-x-0 -top-[15%] -z-10 w-full h-[130%] object-cover object-[50%_60%]" />
+          <div className="absolute inset-0 -z-10 bg-[#14110d]/75" />
+          <motion.blockquote {...reveal} className="max-w-4xl mx-auto text-center font-heading italic text-heading text-white text-balance">
+            “Design is not merely about decoration; it is the thoughtful curation of a lifestyle, creating spaces that
+            resonate with clarity, comfort, and timeless elegance.”
+          </motion.blockquote>
+        </section>
 
-          {/* Founder Text */}
+        <motion.section {...reveal} className="mt-14 lg:mt-20 md:flex md:items-center md:justify-between md:gap-12">
           <div>
-            <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] mb-4 block font-bold">Principal Designers</span>
-            <h2 className="font-heading text-4xl mb-8 text-white">Nitya Kabra / Archana Kabra</h2>
-            
-            <p className="text-[#CBD2A4]/80 leading-relaxed mb-6 font-body font-light text-sm md:text-base">
-  Design has always been the language of their home. While the mother spent years mastering the art of 
-  interiors through pure passion and experience, the daughter turned that legacy into a profession with a formal education. 
-  In 2023, they joined forces to launch <strong className="text-[#CBD2A4]">The Craftings. </strong> 
-  Together, the duo merged decades of instinctive style with technical expertise to create spaces that are truly crafted for you.
-</p>
-            <p className="text-[#CBD2A4]/80 leading-relaxed mb-10 font-body font-light text-sm md:text-base">
-               Combining the mother’s experience and practical wisdom with the daughter’s fresh perspective and modern design sense, they built a brand rooted in trust, 
-               creativity, and a deep understanding of how a space should feel. Together, they transformed their bond into a 
-               business that helps others create homes they truly love.
+            <h2 className="font-heading text-title text-white">Let's create something beautiful</h2>
+            <p className="max-w-lg mt-3 text-[#CBD2A4]/80">
+              Ready to start your design journey? We'd love to hear about your project and explore how we can bring your
+              vision to life.
             </p>
-
-            <div className="relative p-8 border border-[#CBD2A4]/10 bg-[#CBD2A4]/[0.02]">
-               <Quote className="absolute top-4 left-4 text-[#829056]/30 w-8 h-8" />
-               <p className="text-[#CBD2A4] font-heading text-xl italic relative z-10 text-center">
-                 "Design is not merely about decoration; it is the thoughtful curation of a lifestyle, creating spaces that resonate with clarity, comfort, and timeless elegance."
-               </p>
-            </div>
           </div>
-        </div>
-
-        {/* CTA Section - Minimalist */}
-        <div className="border-t border-[#CBD2A4]/10 pt-20 text-center">
-          <h2 className="font-heading text-4xl md:text-5xl mb-6 text-white">Let's create something beautiful</h2>
-          <p className="text-[#CBD2A4]/80 text-lg mb-10 max-w-2xl mx-auto font-body font-light">
-            Ready to start your design journey? We'd love to hear about your project and explore
-            how we can bring your vision to life.
-          </p>
-          <button
-            onClick={() => onNavigate('Contact')}
-            // Button: BG Sage, Text Dark, Hover Accent
-            className="group inline-flex items-center gap-3 px-10 py-4 bg-[#CBD2A4] text-[#1c1812] hover:bg-[#829056] hover:text-white transition-all duration-300 text-xs font-bold uppercase tracking-widest shadow-lg"
+          <a
+            href="#Contact"
+            className="group shrink-0 inline-flex items-center gap-2 mt-6 md:mt-0 px-6 py-3 rounded-full bg-[#CBD2A4] text-[#1c1812] hover:bg-white text-sm font-semibold transition-colors active:scale-95"
           >
-            Get In Touch
-            <ArrowRight size={16} />
-          </button>
-        </div>
-
+            Get In Touch <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </a>
+        </motion.section>
       </div>
     </div>
   );
