@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import Breadcrumbs from '../components/Breadcrumbs';
+
+const label = 'block text-sm text-[#CBD2A4]/70';
+// 16px text: iPhones zoom the page when a smaller field is focused
+const field =
+  'w-full mt-1 py-2.5 bg-transparent border-b border-[#CBD2A4]/30 text-base text-white placeholder-[#CBD2A4]/40 focus:outline-none focus:border-white transition-colors';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -34,197 +40,97 @@ export default function Contact() {
   };
 
   return (
-    // Updated BG to #1c1812, Selection to #829056
-    <div className="w-full pt-24 min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
-      
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
-        
-        {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-20 space-y-4">
-          {/* Accent: #829056 */}
-          <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] font-bold">Inquiries</span>
-          <h1 className="font-heading text-5xl md:text-7xl text-white">Get In Touch</h1>
-          {/* Divider: #829056 */}
-          <div className="w-16 h-[1px] bg-[#829056]/50 my-6"></div>
-          {/* Text: #CBD2A4 */}
-          <p className="text-[#CBD2A4]/80 text-lg max-w-xl font-body font-light leading-relaxed">
-            Let's discuss your project. We invite you to share your vision with us.
+    <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
+      <Breadcrumbs current="Contact" />
+      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3 pb-24 font-body text-copy grid gap-10 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
+        <div className="flex flex-col">
+          <h1 className="font-heading text-display text-white">Get In Touch</h1>
+          <p className="max-w-md mt-3 lg:mt-5">
+            Ready to transform your space? Fill out the form and we'll get back to you within 24 hours to schedule your
+            complimentary consultation.
           </p>
+          <dl className="mt-8 lg:mt-auto text-sm border-b border-[#CBD2A4]/15 [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 xl:[&>div]:py-4 [&>div]:border-t [&>div]:border-[#CBD2A4]/15 [&_dt]:text-[#CBD2A4]/70 [&_dd]:text-right [&_dd]:text-white [&_dd]:leading-6 [&_a]:transition-colors hover:[&_a]:text-[#CBD2A4]">
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href="tel:+919024751178" className="block">+91 9024751178</a>
+                <a href="tel:+918824417755" className="block">+91 8824417755</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:thecraftings2024@gmail.com">thecraftings2024@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Studio</dt>
+              <dd>14 Govind Vihar, Gajsinghpura<br />Gopalpura Bypass, Jaipur</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Mon to Fri, 9 AM to 6 PM<br />Weekends, 9 AM to 2 PM</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 lg:gap-24">
-          
-          {/* Left Column: Contact Info */}
+        <form onSubmit={handleSubmit} className="bg-[#14110d] p-6 md:p-10 grid md:grid-cols-2 gap-x-8 gap-y-6 md:gap-y-8">
           <div>
-            <h2 className="font-heading text-4xl mb-8 text-white">The Studio</h2>
-            <p className="text-[#CBD2A4]/70 mb-12 leading-relaxed font-body font-light">
-              Ready to transform your space? Fill out the form and we'll get back to you within 24
-              hours to schedule your complimentary consultation.
-            </p>
-
-            <div className="space-y-10 mb-12">
-              <div className="flex items-start gap-6 group">
-                {/* Icon Box: Hover border #829056 */}
-                <div className="w-10 h-10 border border-[#CBD2A4]/10 flex items-center justify-center flex-shrink-0 group-hover:border-[#829056] transition-colors duration-300">
-                  <Mail size={18} className="text-[#829056]" />
-                </div>
-                <div>
-                  <h3 className="font-body text-xs uppercase tracking-widest text-[#CBD2A4]/60 mb-2">Email</h3>
-                  <a href="mailto:thecraftings2024@gmail.com" className="font-heading lining-nums text-xl text-white hover:text-[#829056] transition-colors break-all">thecraftings2024@gmail.com</a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-6 group">
-                <div className="w-10 h-10 border border-[#CBD2A4]/10 flex items-center justify-center flex-shrink-0 group-hover:border-[#829056] transition-colors duration-300">
-                  <Phone size={18} className="text-[#829056]" />
-                </div>
-                <div>
-                  <h3 className="font-body text-xs uppercase tracking-widest text-[#CBD2A4]/60 mb-2">Phone</h3>
-                  <a href="tel:+919024751178" className="font-heading lining-nums text-xl text-white hover:text-[#829056] transition-colors">+91 9024751178</a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-6 group">
-                <div className="w-10 h-10 border border-[#CBD2A4]/10 flex items-center justify-center flex-shrink-0 group-hover:border-[#829056] transition-colors duration-300">
-                  <MapPin size={18} className="text-[#829056]" />
-                </div>
-                <div>
-                  <h3 className="font-body text-xs uppercase tracking-widest text-[#CBD2A4]/60 mb-2">Location</h3>
-                  <p className="font-heading text-xl text-white">
-                    Jaipur, Rajasthan<br />India
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-8 border border-[#CBD2A4]/5 bg-[#CBD2A4]/[0.02]">
-              <div className="flex items-center gap-3 mb-4 text-[#829056]">
-                <Clock size={18} />
-                <h3 className="font-body text-xs uppercase tracking-widest font-bold">Office Hours</h3>
-              </div>
-              <ul className="text-[#CBD2A4]/70 text-sm font-body font-light space-y-2">
-                <li className="flex justify-between">
-                  <span>Monday - Friday</span>
-                  <span className="text-white">9:00 AM - 6:00 PM</span>
-                </li>
-                <li className="flex justify-between">
-                  <span>Weekends</span>
-                  <span className="text-white">9:00 AM - 2:00 PM</span>
-                </li>
-              </ul>
-            </div>
+            <label htmlFor="name" className={label}>Full name *</label>
+            <input type="text" id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={field} />
           </div>
-
-          {/* Right Column: Minimalist Form */}
           <div>
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="group">
-                <label htmlFor="name" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  // Inputs: Border bottom #CBD2A4/20, Focus #829056
-                  className="w-full bg-transparent border-b border-[#CBD2A4]/20 py-3 text-white placeholder-[#CBD2A4]/30 focus:outline-none focus:border-[#829056] transition-colors font-heading text-lg"
-                  placeholder="Enter your name"
-                />
-              </div>
-
-              <div className="group">
-                <label htmlFor="email" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-transparent border-b border-[#CBD2A4]/20 py-3 text-white placeholder-[#CBD2A4]/30 focus:outline-none focus:border-[#829056] transition-colors font-heading text-lg"
-                  placeholder="Enter your email"
-                />
-              </div>
-
-              <div className="group">
-                <label htmlFor="phone" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full bg-transparent border-b border-[#CBD2A4]/20 py-3 text-white placeholder-[#CBD2A4]/30 focus:outline-none focus:border-[#829056] transition-colors font-heading text-lg"
-                  placeholder="Enter your phone"
-                />
-              </div>
-
-              <div className="group">
-                <label htmlFor="projectType" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
-                  Project Interest *
-                </label>
-                <div className="relative">
-                <select
-                  id="projectType"
-                  name="projectType"
-                  value={formData.projectType}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-transparent border-b border-[#CBD2A4]/20 py-3 text-white focus:outline-none focus:border-[#829056] transition-colors font-heading text-lg appearance-none cursor-pointer"
-                >
-                  <option value="" className="bg-[#1c1812] text-[#CBD2A4]/50">Select a project type</option>
-                  <option value="residential" className="bg-[#1c1812] text-[#CBD2A4]">Residential Design</option>
-                  <option value="commercial" className="bg-[#1c1812] text-[#CBD2A4]">Commercial Space</option>
-                  <option value="renovation" className="bg-[#1c1812] text-[#CBD2A4]">Full Renovation</option>
-                  <option value="kitchens" className="bg-[#1c1812] text-[#CBD2A4]">Modular Kitchens</option>
-                  <option value="styling" className="bg-[#1c1812] text-[#CBD2A4]">Styling & Art Curation</option>
-                </select>
-                <ChevronDown size={18} className="absolute right-1 top-1/2 -translate-y-1/2 text-[#CBD2A4]/50 pointer-events-none" />
-                </div>
-              </div>
-
-              <div className="group">
-                <label htmlFor="message" className="block text-xs font-body uppercase tracking-widest text-[#CBD2A4]/50 mb-2 group-focus-within:text-[#829056] transition-colors">
-                  Project Details *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={4}
-                  className="w-full bg-transparent border-b border-[#CBD2A4]/20 py-3 text-white placeholder-[#CBD2A4]/30 focus:outline-none focus:border-[#829056] transition-colors font-heading text-lg resize-none"
-                  placeholder="Tell us about your space and vision..."
-                ></textarea>
-              </div>
-
-              {isSubmitted && (
-                <div className="bg-[#829056]/10 border border-[#829056]/50 text-[#829056] px-6 py-4 flex items-center gap-3">
-                   <div className="w-2 h-2 bg-[#829056] rounded-full"></div>
-                   <p className="font-body text-sm">WhatsApp opened with your message. Press send there to reach us.</p>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                // Updated Button: BG Sage, Text Dark #1c1812, Hover Accent #829056
-                className="w-full bg-[#CBD2A4] text-[#1c1812] px-8 py-5 text-xs font-bold uppercase tracking-widest hover:bg-[#829056] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group shadow-lg"
+            <label htmlFor="phone" className={label}>Phone number</label>
+            <input type="tel" id="phone" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} className={field} />
+          </div>
+          <div>
+            <label htmlFor="email" className={label}>Email address *</label>
+            <input type="email" id="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required className={field} />
+          </div>
+          <div>
+            <label htmlFor="projectType" className={label}>Project type *</label>
+            <div className="relative">
+              <select
+                id="projectType"
+                name="projectType"
+                value={formData.projectType}
+                onChange={handleChange}
+                required
+                className={`${field} pr-8 appearance-none cursor-pointer [&>option]:bg-[#1c1812]`}
               >
-                Send on WhatsApp
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
+                <option value="">Select one</option>
+                <option value="residential">Residential Design</option>
+                <option value="commercial">Commercial Space</option>
+                <option value="renovation">Full Renovation</option>
+                <option value="kitchens">Modular Kitchens</option>
+                <option value="styling">Styling & Art Curation</option>
+              </select>
+              <ChevronDown size={18} className="absolute right-1 top-1/2 -translate-y-1/2 text-[#CBD2A4]/70 pointer-events-none" />
+            </div>
           </div>
-        </div>
+          <div className="md:col-span-2">
+            <label htmlFor="message" className={label}>Project details *</label>
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows={4}
+              className={`${field} resize-none`}
+              placeholder="Tell us about your space and vision"
+            />
+          </div>
+          <div className="md:col-span-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <button
+              type="submit"
+              className="group shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#CBD2A4] text-[#1c1812] hover:bg-white text-sm font-semibold transition-colors active:scale-95"
+            >
+              Send on WhatsApp <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+            <p role="status" className="text-sm text-[#CBD2A4]">
+              {isSubmitted && 'WhatsApp opened with your message. Press send there to reach us.'}
+            </p>
+          </div>
+        </form>
       </div>
     </div>
   );

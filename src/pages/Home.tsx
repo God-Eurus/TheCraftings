@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { motion, AnimatePresence, MotionConfig, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
+import Hero from '../components/Hero';
 import LightSwitch from '../components/LightSwitch';
 
 interface HomeProps {
@@ -39,108 +40,13 @@ const unveil: Variants = {
   visible: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }
 };
 
-// Headline lines rise out of a mask
-const rise: Variants = {
-  hidden: { y: '110%' },
-  visible: { y: '0%', transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-};
-
 const AtelierPage = ({ onNavigate }: HomeProps) => {
-  const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const drift = useTransform(scrollY, [0, 900], [0, reduceMotion ? 0 : 160]);
-
   return (
     <MotionConfig reducedMotion="user">
     <div className="bg-[#1c1812] min-h-screen font-sans text-[#CBD2A4] overflow-x-hidden selection:bg-[#829056] selection:text-white">
       
 
-      {/* --- SECTION 1: HERO --- */}
-      <section className="relative min-h-screen w-full overflow-hidden flex flex-col">
-        {/* Animated Background */}
-        <div className="absolute inset-0 z-0">
-          <motion.img
-            style={{ y: drift }} 
-            initial={{ scale: 1.15 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 2.5, ease: "easeOut" }}
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2574&auto=format&fit=crop" 
-            alt="Luxury Interior" 
-            className="w-full h-full object-cover object-center"
-          />
-          
-          {/* Static Gradient Overlay matching #1c1812 */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1812] via-black/60 to-transparent opacity-90" />
-          {/* Keeps nav links readable over bright parts of the photo */}
-          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent opacity-80" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 flex flex-col justify-end flex-1 w-full px-6 lg:px-16 pt-28 pb-10 md:pb-16 max-w-7xl mx-auto">
-          <motion.div 
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl space-y-6"
-          >
-            
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-3 pl-1">
-              <div className="w-12 h-[1px] bg-[#CBD2A4]/60"></div>
-              <span className="text-[#CBD2A4] font-body text-xs uppercase tracking-[0.2em] drop-shadow-md">Interior Design Studio</span>
-            </motion.div>
-
-            <motion.h1 variants={staggerContainer} className="font-heading text-5xl lg:text-7xl leading-[1.05] font-medium text-white">
-              <span className="block overflow-hidden pb-1">
-                <motion.span variants={rise} className="block">Your Vision</motion.span>
-              </span>
-              <span className="block overflow-hidden pb-3">
-                <motion.span variants={rise} className="block">
-                  Our <span className="font-bold text-[#a3b36d]">Craftsmanship</span>
-                </motion.span>
-              </span>
-            </motion.h1>
-
-            <motion.p variants={fadeInUp} className="font-body text-[#CBD2A4] text-sm md:text-base font-medium leading-relaxed max-w-xl pl-1 border-l-2 border-[#CBD2A4]/50 pl-6 ml-1 drop-shadow-lg text-shadow-sm">
-              Where functionality meets elegance. We create bespoke living spaces that inspire, endure, and reflect your unique narrative.
-            </motion.p>
-
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-5 pt-4 pl-1">
-              {/* Button BG: #829056 */}
-              <button 
-                onClick={() => onNavigate('Contact')}
-                className="group relative bg-[#829056] text-white px-8 py-3 rounded-full font-body text-xs md:text-sm font-semibold tracking-wide overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-lg"
-              >
-                <span className="relative z-10 flex items-center justify-center gap-2">
-                  Start Your Project <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </span>
-                <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </button>
-              
-              <button onClick={() => onNavigate('Portfolio')} className="group flex items-center justify-center gap-2 px-8 py-3 rounded-full font-body text-xs md:text-sm font-medium tracking-wide text-white border border-[#CBD2A4]/50 hover:bg-[#CBD2A4]/10 hover:border-[#CBD2A4] transition-all hover:backdrop-blur-md drop-shadow-md bg-black/20">
-                View Portfolio
-              </button>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Stats Bar - Matches #1c1812 */}
-        <motion.div 
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="relative border-t border-[#CBD2A4]/10 bg-[#1c1812]/95 backdrop-blur-sm z-20"
-        >
-          <div className="max-w-7xl mx-auto px-6 lg:px-16 pt-6 pb-24 lg:py-8">
-            <div className="grid grid-cols-3 gap-4 md:gap-12">
-              <StatItem number="25+" label="Projects Completed" />
-              <StatItem number="6+" label="Years Experience" />
-              <StatItem number="98%" label="Client Satisfaction" />
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
+      <Hero onNavigate={onNavigate} />
       <LightSwitch />
       <ServicesSection />
       <SelectedWorks onNavigate={onNavigate} />
@@ -151,17 +57,6 @@ const AtelierPage = ({ onNavigate }: HomeProps) => {
 };
 
 /* --- SUB-COMPONENTS --- */
-
-const StatItem = ({ number, label }: { number: string; label: string }) => (
-  <div className="group cursor-default">
-    <h3 className="font-heading lining-nums text-3xl md:text-5xl text-white mb-1 transition-colors duration-300">
-      <span className="group-hover:text-[#829056] transition-colors">{number}</span>
-    </h3>
-    <p className="font-body text-[10px] md:text-xs uppercase tracking-wide md:tracking-widest text-[#CBD2A4]/60 group-hover:text-[#CBD2A4] transition-colors">
-      {label}
-    </p>
-  </div>
-);
 
 const services = [
   {
@@ -184,7 +79,7 @@ const services = [
   }
 ];
 
-// Click opens a service; hovering another one only previews its photo, so rows never move under the cursor
+// Click opens or closes a service; hovering one only previews its photo, so rows never move under the cursor
 const ServicesSection = () => {
   const [open, setOpen] = useState<number | null>(0);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -192,50 +87,54 @@ const ServicesSection = () => {
 
   return (
     <section className="py-24 lg:py-32 px-6 lg:px-16 max-w-7xl mx-auto">
-      <h2 className="font-heading text-4xl md:text-5xl text-white">Design Disciplines</h2>
-
-      <div className="grid lg:grid-cols-[1fr_24rem] gap-16 xl:gap-24 mt-12 items-start">
-        <div onMouseLeave={() => setHovered(null)}>
-          {services.map((service, idx) => (
-            <div key={service.title} onMouseEnter={() => setHovered(idx)} className="border-t border-[#CBD2A4]/15 last:border-b">
-              <h3>
-                <button
-                  onClick={() => setOpen(open === idx ? null : idx)}
-                  aria-expanded={open === idx}
-                  aria-controls={`service-${idx}`}
-                  className="group w-full flex items-center justify-between gap-6 py-7 text-left"
-                >
-                  <span className={`font-heading text-3xl lg:text-5xl transition-all duration-500 ${
-                    shown === idx ? 'text-white lg:translate-x-3' : 'text-[#CBD2A4]/60'
-                  }`}>
-                    {service.title}
-                  </span>
-                  <Plus className={`shrink-0 text-[#CBD2A4] transition-transform duration-500 ${open === idx ? 'rotate-[135deg]' : 'group-hover:rotate-90'}`} />
-                </button>
-              </h3>
-              <AnimatePresence initial={false}>
-                {open === idx && (
-                  <motion.div
-                    id={`service-${idx}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
+      <div className="grid lg:grid-cols-[1fr_24rem] gap-16 xl:gap-24">
+        <div className="flex flex-col justify-between gap-10">
+          <h2 className="font-heading text-title text-white">Design Disciplines</h2>
+          {/* On desktop the rows share any spare height, so the list ends level with the photo even when all are closed */}
+          <div onMouseLeave={() => setHovered(null)} className="lg:grow lg:flex lg:flex-col">
+            {services.map((service, idx) => (
+              <div key={service.title} onMouseEnter={() => setHovered(idx)} className="border-t border-[#CBD2A4]/15 last:border-b lg:grow lg:flex lg:flex-col lg:justify-center">
+                <h3>
+                  <button
+                    onClick={() => setOpen(open === idx ? null : idx)}
+                    aria-expanded={open === idx}
+                    aria-controls={`service-${idx}`}
+                    className="group w-full flex items-center justify-between gap-6 py-7 text-left"
                   >
-                    <div className="pb-9 lg:pl-3 max-w-xl font-body leading-relaxed">
-                      <p className="text-white">{service.desc}</p>
-                      <p className="text-sm text-[#CBD2A4]/80 mt-4">{service.details}</p>
-                      <img src={service.image} alt="" loading="lazy" className="lg:hidden w-full aspect-[4/3] object-cover mt-6" />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          ))}
+                    <span className={`font-heading text-heading transition-colors duration-500 ${
+                      shown === idx ? 'text-white' : 'text-[#CBD2A4]/60'
+                    }`}>
+                      {service.title}
+                    </span>
+                    {open === idx
+                      ? <Minus className="shrink-0 text-[#CBD2A4]" />
+                      : <Plus className="shrink-0 text-[#CBD2A4] transition-transform duration-500 group-hover:rotate-90" />}
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {open === idx && (
+                    <motion.div
+                      id={`service-${idx}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-8 max-w-xl font-body text-copy">
+                        <p className="text-white">{service.desc}</p>
+                        <p className="text-[#CBD2A4]/80 mt-3">{service.details}</p>
+                        <img src={service.image} alt="" loading="lazy" className="lg:hidden w-full aspect-[4/3] object-cover mt-6" />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="hidden lg:block relative aspect-[4/5] overflow-hidden" aria-hidden>
+        <div className="hidden lg:block relative min-h-[30rem] overflow-hidden" aria-hidden>
           {services.map((service, idx) => (
             <img
               key={service.image}
@@ -253,6 +152,12 @@ const ServicesSection = () => {
   );
 };
 
+const stats = [
+  { number: '25+', label: 'Projects Completed' },
+  { number: '6+', label: 'Years Experience' },
+  { number: '98%', label: 'Client Satisfaction' },
+];
+
 const SelectedWorks = ({ onNavigate }: HomeProps) => {
   return (
     // Contrast BG: #14110d
@@ -265,7 +170,7 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
            variants={fadeInUp}
            className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16"
         >
-          <h2 className="font-heading text-4xl md:text-6xl text-white">Selected Works</h2>
+          <h2 className="font-heading text-title text-white">Selected Works</h2>
           <button onClick={() => onNavigate('Portfolio')} className="flex items-center gap-2 text-sm font-body uppercase tracking-widest text-[#CBD2A4]/70 hover:text-white transition-colors mt-4 md:mt-0">
             <span className="hover:text-[#829056] flex items-center gap-2 transition-colors">
               View All Projects <ArrowRight size={16} />
@@ -300,8 +205,8 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
 
           <motion.div variants={fadeInUp} className="md:pl-8">
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Commercial</span>
-            <h3 className="font-heading text-white text-4xl mt-3 mb-6">The 17:17 Store</h3>
-            <p className="font-body text-[#CBD2A4]/70 leading-relaxed mb-8 max-w-md">
+            <h3 className="font-heading text-white text-heading mt-3 mb-6">The 17:17 Store</h3>
+            <p className="font-body text-copy text-[#CBD2A4]/70 mb-8 max-w-md">
               From blank canvas to vintage chic. This transformation started from the ground up with essential civil work and deep dives into multiple moodboards. We took a unique approach by using the boutique’s own fabrics for the interior styling, weaving the brand's identity directly into the room. <br/>By upgrading the floors and walls and installing grand, sweeping curtains, we successfully tricked the eye making the space feel significantly larger and more majestic. The result is a grand, vintage inspired home for fashion.
             </p>
             <button onClick={() => onNavigate('Portfolio/2')} className="flex items-center gap-2 text-sm border-b border-[#CBD2A4]/20 text-[#CBD2A4] pb-1 transition-all hover:border-[#829056]">
@@ -322,8 +227,8 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
         >
           <motion.div variants={fadeInUp} className="order-2 md:order-1 md:pr-8 md:text-right flex flex-col items-start md:items-end">
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Residential</span>
-            <h3 className="font-heading text-white text-4xl mt-3 mb-6">The Mathur's Apartment</h3>
-            <p className="font-body text-[#CBD2A4]/70 leading-relaxed mb-8 max-w-md">
+            <h3 className="font-heading text-white text-heading mt-3 mb-6">The Mathur's Apartment</h3>
+            <p className="font-body text-copy text-[#CBD2A4]/70 mb-8 max-w-md">
   Welcome to The Mathur's Apartment, a 3BHK where we ditched the "standard" look for 100% custom design.
   <br />
 
@@ -360,6 +265,21 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
              <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
           </motion.a>
         </motion.div>
+
+        <motion.dl
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+          className="grid grid-cols-3 gap-4 md:gap-12 mt-20 md:mt-24 pt-10 border-t border-[#CBD2A4]/15 text-center"
+        >
+          {stats.map(({ number, label }) => (
+            <div key={label} className="flex flex-col-reverse gap-2">
+              <dt className="font-body text-xs md:text-sm text-[#CBD2A4]/70">{label}</dt>
+              <dd className="font-heading lining-nums text-title text-white">{number}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
@@ -383,7 +303,7 @@ const Step = ({ step, i, progress }: { step: typeof steps[number]; i: number; pr
       <span className="absolute left-0 top-1.5 md:top-0 w-[15px] h-[15px] rounded-full border border-[#CBD2A4] bg-[#1c1812] grid place-items-center">
         <motion.span style={{ scale: dot }} className="w-[7px] h-[7px] rounded-full bg-[#CBD2A4]" />
       </span>
-      <h3 className="font-heading text-3xl text-white">{i + 1}. {step.title}</h3>
+      <h3 className="font-heading text-card text-white">{i + 1}. {step.title}</h3>
       <p className="font-body text-sm leading-relaxed text-[#CBD2A4]/80 mt-3 max-w-[16rem]">{step.txt}</p>
     </motion.li>
   );
@@ -395,7 +315,7 @@ const ProcessSection = () => {
 
   return (
     <section className="py-24 lg:py-32 max-w-7xl mx-auto px-6 lg:px-16">
-      <h2 className="font-heading lining-nums text-white text-4xl md:text-5xl mb-14 md:mb-20">The Methodology</h2>
+      <h2 className="font-heading lining-nums text-white text-title mb-14 md:mb-20">The Methodology</h2>
       <div ref={list} className="relative">
         <div className="absolute left-[7px] top-2 bottom-0 w-px md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:w-auto md:h-px bg-[#CBD2A4]/20">
           <motion.div style={{ scaleX: scrollYProgress }} className="hidden md:block h-full bg-[#CBD2A4] origin-left" />

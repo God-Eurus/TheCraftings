@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -34,11 +35,11 @@ function App() {
       case 'Home':
         return <Home onNavigate={handleNavigate} />;
       case 'Portfolio':
-        return <Portfolio projectId={projectId} onNavigate={handleNavigate} />;
+        return <Portfolio projectId={projectId} />;
       case 'Services':
-        return <Services onNavigate={handleNavigate} />;
+        return <Services />;
       case 'About':
-        return <About onNavigate={handleNavigate} />;
+        return <About />;
       case 'Contact':
         return <Contact />;
       default:
@@ -51,7 +52,7 @@ function App() {
       <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
       
       <main>
-        {renderPage()}
+        <MotionConfig reducedMotion="user">{renderPage()}</MotionConfig>
       </main>
       
       {/* Placed here so it renders on every page */}

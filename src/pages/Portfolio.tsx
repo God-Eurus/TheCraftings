@@ -1,5 +1,7 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { reveal } from '../reveal';
 
 // -------------------- TYPES --------------------
 interface Project {
@@ -9,15 +11,15 @@ interface Project {
   summary: string;
   coverImages: [string, string, string]; // large cover, then two detail shots
   mainVideo: string;
-  galleryImages: string[];
+  galleryImages: string[]; // the photos not already used as the cover or in notes
   year: string;
   location: string;
-  description: React.ReactNode;
+  intro: string;
+  notes: { title: string; text: string; image: string }[];
 }
 
 interface PortfolioProps {
   projectId?: string;
-  onNavigate: (page: string) => void;
 }
 
 // -------------------- DATA --------------------
@@ -31,36 +33,14 @@ const projects: Project[] = [
     summary: "A 3BHK in earthy limestone textures, with one-of-a-kind furniture and a balcony bar in stone, bamboo and cane.",
     coverImages: ['/images/IMG_3727.jpg', '/images/IMG_3732.jpg', '/images/IMG_3730.jpg'],
     mainVideo: '/videos/pv1.mp4',
-    galleryImages: [
-      "/images/IMG_3730.jpg", "/images/IMG_3732.jpg", "/images/IMG_3733.jpg",
-      "/images/IMG_3735.jpg", "/images/IMG_3727.jpg", "/images/IMG_3728.jpg",
-      "/images/IMG_3731.jpg"
+    galleryImages: ['/images/IMG_3728.jpg', '/images/IMG_3731.jpg'],
+    intro: "Welcome to The Mathur's Apartment, a 3BHK where we ditched the \"standard\" look for 100% custom design.",
+    notes: [
+      { title: 'The Vibe', text: 'Earthy and textured, featuring different limestone finishes on the walls and one-of-a-kind furniture.', image: '/images/IMG_3732.jpg' },
+      { title: 'The Connector', text: 'The path connecting the rooms sets a nostalgic tone with tinted mirrors and beautiful hanging lights.', image: '/images/IMG_3733.jpg' },
+      { title: 'The Request', text: 'A special demand for the daughter’s room—we delivered a vibrant, pink-themed haven designed just for her.', image: '/images/IMG_3735.jpg' },
+      { title: 'The Escape', text: 'The balcony features a custom open bar blending rustic stone walls with eco-friendly bamboo and cane furniture.', image: '/images/IMG_3730.jpg' },
     ],
-    description: (
-      <div className="space-y-6">
-        <p className="font-body text-[#CBD2A4]/80 leading-relaxed text-base md:text-lg">
-          Welcome to <span className="text-white font-medium">The Mathur's Apartment</span>, a 3BHK where we ditched the "standard" look for 100% custom design.
-        </p>
-        <div className="space-y-4 border-l-2 border-[#829056] pl-4 md:pl-6 my-6 md:my-8">
-            <div className='font-body text-[#CBD2A4]/70 text-sm md:text-base'>
-                <strong className="text-[#829056] block mb-1">The Vibe</strong>
-                Earthy and textured, featuring different limestone finishes on the walls and one-of-a-kind furniture.
-            </div>
-            <div className='font-body text-[#CBD2A4]/70 text-sm md:text-base'>
-                <strong className="text-[#829056] block mb-1">The Connector</strong>
-                The path connecting the rooms sets a nostalgic tone with tinted mirrors and beautiful hanging lights.
-            </div>
-            <div className='font-body text-[#CBD2A4]/70 text-sm md:text-base'>
-                <strong className="text-[#829056] block mb-1">The Request</strong>
-                A special demand for the daughter’s room—we delivered a vibrant, pink-themed haven designed just for her.
-            </div>
-            <div className='font-body text-[#CBD2A4]/70 text-sm md:text-base'>
-                <strong className="text-[#829056] block mb-1">The Escape</strong>
-                The balcony features a custom open bar blending rustic stone walls with eco-friendly bamboo and cane furniture.
-            </div>
-        </div>
-      </div>
-    ),
   },
   {
     id: '2',
@@ -72,21 +52,16 @@ const projects: Project[] = [
     coverImages: ['/images/IMG_3738.jpg', '/images/IMG_3739.jpg', '/images/IMG_3742.jpg'],
     mainVideo: '/videos/pv2.mp4',
     galleryImages: [
-      "/images/IMG_3744.jpg", "/images/IMG_8669.jpg", "/images/IMG_3742.jpg","/images/IMG_3743.jpg", "/images/IMG_3741.jpg", "/images/IMG_3745.jpg", "/images/IMG_3736.jpg","/images/IMG_3737.jpg", "/images/IMG_3738.jpg","/images/IMG_3739.jpg", "/images/IMG_3740.jpg"
+      '/images/IMG_3742.jpg', '/images/IMG_3741.jpg', '/images/IMG_3737.jpg',
+      '/images/IMG_3745.jpg', '/images/IMG_3744.jpg', '/images/IMG_3736.jpg',
     ],
-    description: (
-      <div className="space-y-6">
-        <p className="font-body text-[#CBD2A4]/80 leading-relaxed text-base md:text-lg">
-          We reimagined a completely empty shell into a curated multidesigner boutique. A defining feature was the integration of the store's own exquisite fabrics into the interior styling.
-        </p>
-        <ul className="list-disc list-inside space-y-2 text-[#CBD2A4]/60 font-body mt-4 text-sm md:text-base">
-            <li>Started with core civil upgrades to prepare the blank canvas.</li>
-            <li>Explored multiple moodboards to dial in the specific aesthetic.</li>
-            <li>Renovated flooring and walls, utilizing grand curtains to create an illusion of height.</li>
-            <li>Result: A spacious, texture-rich environment with a distinct vintage touch.</li>
-        </ul>
-      </div>
-    ),
+    intro: "We reimagined a completely empty shell into a curated multidesigner boutique. A defining feature was the integration of the store's own exquisite fabrics into the interior styling.",
+    notes: [
+      { title: 'The Groundwork', text: 'Started with core civil upgrades to prepare the blank canvas.', image: '/images/IMG_3740.jpg' },
+      { title: 'The Moodboards', text: 'Explored multiple moodboards to dial in the specific aesthetic.', image: '/images/IMG_8669.jpg' },
+      { title: 'The Curtains', text: 'Renovated flooring and walls, utilizing grand curtains to create an illusion of height.', image: '/images/IMG_3739.jpg' },
+      { title: 'The Result', text: 'A spacious, texture-rich environment with a distinct vintage touch.', image: '/images/IMG_3743.jpg' },
+    ],
   },
   {
     id: '3',
@@ -97,15 +72,13 @@ const projects: Project[] = [
     summary: "A full structural renovation that modernised the workspace flow and kept the integrity of the original architecture.",
     coverImages: ['/images/IMG_3794.jpg', '/images/IMG_3795.jpg', '/images/IMG_3802.jpg'],
     mainVideo: '/videos/pv3.mp4',
-    galleryImages: ["/images/IMG_3794.jpg", "/images/IMG_3795.jpg", "/images/IMG_3797.jpg", "/images/IMG_3799.jpg",
-      "/images/IMG_3798.jpg", "/images/IMG_3800.jpg","/images/IMG_3803.jpg",
-      "/images/IMG_3804.jpg","/images/IMG_3802.jpg","/images/IMG_3806.jpg"
+    galleryImages: [
+      '/images/IMG_3795.jpg', '/images/IMG_3802.jpg', '/images/IMG_3806.jpg',
+      '/images/IMG_3799.jpg', '/images/IMG_3798.jpg', '/images/IMG_3800.jpg',
+      '/images/IMG_3803.jpg', '/images/IMG_3804.jpg', '/images/IMG_3797.jpg',
     ],
-    description: (
-      <p className="font-body text-[#CBD2A4]/80 leading-relaxed text-base md:text-lg">
-        A complete structural renovation focusing on modernizing the workspace flow while retaining the integrity of the original architecture.
-      </p>
-    ),
+    intro: 'A complete structural renovation focusing on modernizing the workspace flow while retaining the integrity of the original architecture.',
+    notes: [],
   },
 ];
 
@@ -114,15 +87,6 @@ const pageVariants: Variants = {
   initial: { opacity: 0, y: 50 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
   exit: { opacity: 0, y: -50, transition: { duration: 0.4 } }
-};
-
-const staggerContainer = {
-  animate: { transition: { staggerChildren: 0.1 } }
-};
-
-const fadeUp: Variants = {
-  initial: { opacity: 0, y: 30, scale: 0.98 },
-  animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: "easeOut" } }
 };
 
 // -------------------- SUB-COMPONENTS --------------------
@@ -140,7 +104,7 @@ const ProjectRow = ({ project, flip }: { project: Project; flip: boolean }) => {
       viewport={{ once: true, margin: '0px 0px -80px 0px' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <div className={`lg:col-span-5 aspect-[4/5] overflow-hidden bg-white/5 ${flip ? 'lg:order-3' : ''}`}>
+      <div className={`lg:col-span-5 aspect-[4/5] md:aspect-square lg:aspect-[4/5] xl:aspect-[9/10] overflow-hidden bg-white/5 ${flip ? 'lg:order-3' : ''}`}>
         <img
           src={cover}
           alt={project.title}
@@ -157,14 +121,14 @@ const ProjectRow = ({ project, flip }: { project: Project; flip: boolean }) => {
       </div>
 
       <div className={`lg:col-span-4 flex flex-col justify-end pt-4 lg:pt-0 ${flip ? 'lg:order-1 lg:pr-10' : 'lg:pl-10'}`}>
-        <h2 className="font-heading lining-nums text-4xl lg:text-5xl leading-[1.05] text-white group-hover:text-[#CBD2A4] transition-colors">
+        <h2 className="font-heading lining-nums text-heading text-white group-hover:text-[#CBD2A4] transition-colors">
           {project.title}
         </h2>
         <p className="font-body text-sm text-[#CBD2A4]/70 mt-3">
           {project.category}, {project.year}<br />
           {project.location}
         </p>
-        <p className="font-body text-sm md:text-base leading-relaxed text-[#CBD2A4]/90 mt-6 max-w-sm">
+        <p className="font-body text-copy text-[#CBD2A4]/90 mt-6 max-w-sm">
           {project.summary}
         </p>
         <span className="font-body text-sm font-medium text-white inline-flex items-center gap-2 mt-8 pb-1 border-b border-[#829056] self-start">
@@ -178,110 +142,97 @@ const ProjectRow = ({ project, flip }: { project: Project; flip: boolean }) => {
 
 
 // 2. PROJECT DETAIL VIEW
-const ProjectDetail = ({ project, onBack }: { project: Project; onBack: () => void }) => {
+const ProjectDetail = ({ project }: { project: Project }) => {
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const facts = [
+    ['Location', project.location],
+    ['Year', project.year],
+    ['Type', project.category],
+    ['Services', 'Interior Design, Styling, Civil'],
+  ];
+
   return (
-    <motion.div 
-      className="min-h-screen w-full bg-[#1c1812] pt-[84px] pb-24"
+    <motion.article
       initial="initial"
       animate="animate"
       exit="exit"
       variants={pageVariants}
     >
-      {/* Sticks below the fixed site nav (68px tall once scrolled) */}
-      <div className="sticky top-[68px] z-40 px-4 md:px-6 py-2 flex justify-between items-center bg-[#1c1812]/90 backdrop-blur-md border-b border-[#CBD2A4]/10">
-        <button 
-          onClick={onBack}
-          className="flex items-center gap-2 md:gap-3 text-[#CBD2A4] hover:text-[#829056] transition-colors group p-2 -ml-2"
-        >
-          <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
-          <span className="uppercase tracking-widest text-xs font-semibold">Back</span>
-        </button>
-        <span className="hidden md:block text-[#CBD2A4]/40 text-xs tracking-widest uppercase truncate max-w-[200px]">
-          {project.title}
-        </span>
-      </div>
+      <Breadcrumbs parent="Portfolio" current={project.title} />
+      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3 pb-24">
+        {/* Opening: title and facts frame the media's height on desktop; on phones the media sits between them */}
+        <div className="grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
+          <header>
+            <h1 className="font-heading lining-nums text-display text-white text-balance">{project.title}</h1>
+            <p className="font-body text-copy text-[#CBD2A4] max-w-md mt-3 lg:mt-5">{project.intro}</p>
+          </header>
 
-      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 pt-6 md:pt-8">
-        
-        {/* Hero Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 mb-16 md:mb-24">
-            
-            {/* Video */}
-            <motion.div 
-              className="relative aspect-[3/4] md:aspect-[4/5] lg:aspect-square overflow-hidden rounded-lg bg-black/20"
-            >
-               <video src={project.mainVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            </motion.div>
+          {/* Everything was shot upright, so the clip and the cover stand side by side almost uncropped */}
+          <div className="grid grid-cols-2 gap-3 lg:gap-4 aspect-square lg:aspect-[21/20] lg:max-h-[calc(100vh-11rem)] w-full lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <video src={project.mainVideo} autoPlay loop muted playsInline className="w-full h-full min-h-0 object-cover bg-white/5" />
+            <img src={project.coverImages[0]} alt={project.title} className="w-full h-full min-h-0 object-cover bg-white/5" />
+          </div>
 
-            {/* Info */}
-            <motion.div 
-              className="flex flex-col justify-center"
-              variants={staggerContainer}
-              initial="initial"
-              animate="animate"
-            >
-                <motion.span variants={fadeUp} className="text-[#829056] text-xs md:text-sm uppercase tracking-[0.2em] font-body font-semibold mb-3 md:mb-4">
-                  {project.category} · {project.year}
-                </motion.span>
-                <motion.h1 variants={fadeUp} className="font-heading text-4xl md:text-5xl lg:text-7xl text-white mb-6 md:mb-8 leading-[1.1] md:leading-[0.9]">
-                  {project.title}
-                </motion.h1>
-                <motion.div variants={fadeUp} className="mb-8 md:mb-12">
-                   {project.description}
-                </motion.div>
-                
-                <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4 md:gap-8 border-t border-[#CBD2A4]/20 pt-6 md:pt-8">
-                    <div>
-                        <span className="block text-[10px] md:text-xs uppercase tracking-widest text-[#CBD2A4]/40 mb-2">Location</span>
-                        <span className="font-body text-sm md:text-base text-[#CBD2A4]">{project.location}</span>
-                    </div>
-                    <div>
-                        <span className="block text-[10px] md:text-xs uppercase tracking-widest text-[#CBD2A4]/40 mb-2">Services</span>
-                        <span className="font-body text-sm md:text-base text-[#CBD2A4]">Interior Design, Styling, Civil</span>
-                    </div>
-                </motion.div>
-            </motion.div>
+          <dl className="lg:self-end font-body text-sm border-b border-[#CBD2A4]/15">
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-6 py-3 xl:py-5 border-t border-[#CBD2A4]/15">
+                <dt className="text-[#CBD2A4]/70">{label}</dt>
+                <dd className="text-white text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Gallery Section - UPDATED TO FIX EMPTY SPACES */}
-        <div className="space-y-6 md:space-y-8">
-            <h3 className="font-heading text-2xl md:text-3xl text-white mb-4 md:mb-8">Visual Journey</h3>
-            
-            {/* Switched to GRID instead of COLUMNS to force alignment */}
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
-              variants={staggerContainer}
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, margin: "100px" }} 
-            >
-                {project.galleryImages.map((img, idx) => (
-                    <motion.div 
-                        key={idx} 
-                        variants={fadeUp}
-                        // aspect-[3/4] forces uniform height for all cells
-                        className="relative group overflow-hidden bg-white/5 rounded-sm aspect-[3/4]"
-                    >
-                        <img 
-                            src={img} 
-                            alt={`${project.title}, photo ${idx + 1}`} 
-                            loading="lazy"
-                            decoding="async"
-                            // h-full w-full object-cover ensures image fills the box perfectly
-                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 will-change-transform block"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500 hidden md:block" />
-                    </motion.div>
-                ))}
-            </motion.div>
-        </div>
+        {project.notes.length > 0 && (
+          <motion.section {...reveal} className="mt-20 lg:mt-28">
+            <h2 className="font-heading text-title text-white">The Story</h2>
+            <div className="mt-8 lg:mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
+              {project.notes.map((note) => (
+                <div key={note.title} className="flex items-center gap-5 md:block">
+                  <div className="w-2/5 md:w-full shrink-0 aspect-[3/4] overflow-hidden bg-white/5">
+                    <img src={note.image} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="md:mt-5 md:pr-4">
+                    <h3 className="font-heading text-card text-white">{note.title}</h3>
+                    <p className="font-body text-sm leading-relaxed text-[#CBD2A4]/80 mt-2">{note.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* Rows always fill the width: a row with fewer photos simply shows them wider */}
+        <motion.section {...reveal} className="mt-20 lg:mt-28">
+          <h2 className="font-heading text-title text-white">More Photos</h2>
+          <div className="mt-8 lg:mt-10 flex flex-wrap gap-3 lg:gap-4">
+            {project.galleryImages.map((img, i) => (
+              <div key={img} className="grow basis-[40%] md:basis-[30%] h-64 md:h-80 lg:h-[26rem] xl:h-[34rem] overflow-hidden bg-white/5">
+                <img
+                  src={img}
+                  alt={`${project.title}, photo ${i + 1}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </motion.section>
+
+        <a href={`#Portfolio/${next.id}`} className="group mt-20 lg:mt-28 pt-8 border-t border-[#CBD2A4]/15 flex items-end justify-between gap-6">
+          <span>
+            <span className="block font-body text-sm text-[#CBD2A4]/70">Next project</span>
+            <span className="block font-heading lining-nums text-title text-white group-hover:text-[#CBD2A4] transition-colors mt-2">{next.title}</span>
+          </span>
+          <ArrowRight size={28} className="shrink-0 mb-1.5 text-[#CBD2A4] group-hover:translate-x-2 transition-transform" />
+        </a>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
 // -------------------- MAIN COMPONENT --------------------
-export default function Portfolio({ projectId, onNavigate }: PortfolioProps) {
+export default function Portfolio({ projectId }: PortfolioProps) {
   const selectedProject = projects.find((p) => p.id === projectId);
 
   return (
@@ -289,11 +240,7 @@ export default function Portfolio({ projectId, onNavigate }: PortfolioProps) {
 
       <AnimatePresence mode="wait">
         {selectedProject ? (
-          <ProjectDetail 
-            key="detail" 
-            project={selectedProject} 
-            onBack={() => onNavigate('Portfolio')} 
-          />
+          <ProjectDetail key={selectedProject.id} project={selectedProject} />
         ) : (
           <motion.div 
             key="grid"
@@ -301,19 +248,20 @@ export default function Portfolio({ projectId, onNavigate }: PortfolioProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5 }}
-            className="w-full pt-16 md:pt-24 pb-24"
+            className="w-full pb-24"
           >
-            <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 md:pt-20">
-              <div className="mb-12 md:mb-20 md:flex md:items-end md:justify-between md:gap-12">
-                <h1 className="font-heading text-5xl md:text-7xl text-white leading-none">
+            <Breadcrumbs current="Portfolio" />
+            <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3">
+              <div className="mb-8 md:flex md:items-end md:justify-between md:gap-12">
+                <h1 className="font-heading text-display text-white">
                   Selected Portfolio
                 </h1>
-                <p className="max-w-sm mt-5 md:mt-0 text-sm md:text-base leading-relaxed text-[#CBD2A4]/80 font-body">
+                <p className="max-w-sm mt-5 md:mt-0 text-copy text-[#CBD2A4]/80 font-body">
                   A curation of bespoke living spaces and architectural endeavors in Jaipur.
                 </p>
               </div>
 
-              <div className="space-y-20 lg:space-y-32">
+              <div className="space-y-16 lg:space-y-24">
                 {projects.map((project, i) => (
                   <ProjectRow key={project.id} project={project} flip={i % 2 === 1} />
                 ))}

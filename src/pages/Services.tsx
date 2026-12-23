@@ -1,161 +1,125 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { draw, reveal, rise, sequence, settle } from '../reveal';
 
-interface ServicesProps {
-  onNavigate: (page: string) => void;
-}
+// Stock photos (Unsplash)
+const services = [
+  {
+    title: 'Interior Architecture',
+    text: 'Comprehensive interior design from concept boards to final installation, curated to reflect your unique narrative.',
+    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Warm living room with a grey sofa and leather stools',
+    crop: 'object-center',
+  },
+  {
+    title: 'Modular Kitchens',
+    text: 'Custom-fitted kitchen layouts that balance functional intelligence with aesthetic warmth, creating the perfect heart for your home.',
+    image: 'https://images.unsplash.com/photo-1674316425776-26dbf1a368eb?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Dark modular kitchen with lit counters and an island',
+    crop: 'object-center',
+  },
+  {
+    title: 'Lighting Design',
+    text: 'Atmospheric lighting plans that define the mood, combining architectural fixtures with decorative statement pieces.',
+    image: 'https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Pendant light above a wooden table',
+    crop: 'object-top',
+  },
+  {
+    title: 'Bespoke Furniture',
+    text: 'Custom cabinetry, millwork, and furniture design tailored specifically to the dimensions and style of your space.',
+    image: 'https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Wooden sideboard under a round mirror',
+    crop: 'object-[50%_40%]',
+  },
+  {
+    title: 'Space Planning',
+    text: 'Strategic layout design that optimizes flow and functionality, ensuring every square foot serves a purpose.',
+    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Open-plan dining area beside a staircase',
+    crop: 'object-center',
+  },
+  {
+    title: 'Styling & Art Curation',
+    text: 'The finishing touches. We source unique art, artifacts, and textiles to bring warmth and character to the home.',
+    image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=1400&q=75&auto=format&fit=crop',
+    alt: 'Wall of framed art and small plants',
+    crop: 'object-center',
+  },
+];
 
-export default function Services({ onNavigate }: ServicesProps) {
-  const services = [
-    {
-      id: '01',
-      title: 'Interior Architecture',
-      description: 'Comprehensive interior design from concept boards to final installation, curated to reflect your unique narrative.',
-      image: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=900&auto=format&fit=crop',
-    },
-    {
-      id: '02',
-      title: 'Modular Kitchens',
-      description: 'Custom-fitted kitchen layouts that balance functional intelligence with aesthetic warmth, creating the perfect heart for your home.',
-      image: 'https://images.unsplash.com/photo-1674316425776-26dbf1a368eb?q=80&w=1925&auto=format&fit=crop',
-    },
-    {
-      id: '03',
-      title: 'Lighting Design',
-      description: 'Atmospheric lighting plans that define the mood, combining architectural fixtures with decorative statement pieces.',
-      image: 'https://plus.unsplash.com/premium_photo-1681113076872-c74b8926e70c?w=900&auto=format&fit=crop',
-    },
-    {
-      id: '04',
-      title: 'Bespoke Furniture',
-      description: 'Custom cabinetry, millwork, and furniture design tailored specifically to the dimensions and style of your space.',
-      image: 'https://i.pinimg.com/1200x/c7/58/01/c758011f68c6d5059fc13097a3d54f3f.jpg',
-    },
-    {
-      id: '05',
-      title: 'Space Planning',
-      description: 'Strategic layout design that optimizes flow and functionality, ensuring every square foot serves a purpose.',
-      image: 'https://i.pinimg.com/1200x/18/9c/64/189c6403140f0462bc1f3a2de095feae.jpg',
-    },
-    {
-      id: '06',
-      title: 'Styling & Art Curation',
-      description: 'The finishing touches. We source unique art, artifacts, and textiles to bring warmth and character to the home.',
-      image: '/images/artcuration.jpeg',
-    },
-  ];
+const stages = ['Concept Development', 'Technical Detailing', 'Material Selection', 'Project Management'];
 
+// Card colours repeat in this order, so a card never slides over one of its own colour
+const tones = [
+  { card: 'bg-[#ece3cf] text-[#1c1812]/80', title: 'text-[#1c1812]', line: 'bg-[#1c1812]' },
+  { card: 'bg-[#CBD2A4] text-[#1c1812]/80', title: 'text-[#1c1812]', line: 'bg-[#1c1812]' },
+  { card: 'bg-[#3a3226] text-[#e6e9d3]', title: 'text-white', line: 'bg-[#CBD2A4]' },
+];
+
+export default function Services() {
   return (
-    // Updated BG to #1c1812, Text to #CBD2A4, Selection to #829056
-    <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
-      
+    <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] font-body text-copy selection:bg-[#829056] selection:text-white">
+      <Breadcrumbs current="Services" />
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 pb-16 lg:pt-36 lg:pb-24">
-        
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-          
-          {/* LEFT COLUMN: Sticky Header Content */}
-          <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 h-fit">
-            {/* Changed accent text to #829056 */}
-            <span className="text-[#829056] font-body text-xs uppercase tracking-[0.2em] mb-6 block font-bold">
-              Our Expertise
-            </span>
-            
-            <h1 className="font-heading text-6xl md:text-7xl lg:text-8xl text-white leading-[0.9] mb-8">
-              DESIGN THAT <br />
-              <span className="italic font-light ml-4 text-[#CBD2A4]">Resonates</span>
-            </h1>
-            
-            {/* Changed text color to #CBD2A4 with opacity */}
-            <p className="text-[#CBD2A4]/80 text-lg font-body font-light leading-relaxed max-w-md mb-12 border-l border-[#829056] pl-6">
-              We offer more than design – we craft experiences through clarity, texture,
-              intention, and thoughtful presence. Our approach creates spaces that feel inevitable, as if they have always belonged.
-            </p>
+      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3">
+        <motion.header {...sequence} className="md:flex md:items-end md:justify-between md:gap-12">
+          <motion.h1 variants={rise} className="font-heading text-display text-white">Design That Resonates</motion.h1>
+          <motion.p variants={rise} className="max-w-md mt-3 md:mt-0">
+            We offer more than design. We craft experiences through clarity, texture, intention, and thoughtful presence.
+          </motion.p>
+        </motion.header>
 
-            <div className="mb-16">
-              <button
-                onClick={() => onNavigate('Contact')}
-                // Updated borders and hover colors to #829056
-                className="group inline-flex items-center gap-4 text-white text-xs font-semibold uppercase tracking-widest border-b border-[#CBD2A4]/30 pb-2 hover:border-[#829056] hover:text-[#829056] transition-all duration-300"
+        {/* Each card sticks a little lower than the last, so the next one slides over it like a stack of samples.
+            Very short screens skip the sticking, because a card would not fit */}
+        <div className="mt-8 grid gap-6">
+          {services.map((service, i) => {
+            const tone = tones[i % tones.length];
+            return (
+              <motion.article
+                key={service.title}
+                {...sequence}
+                style={{ top: `${84 + i * 10}px` }}
+                className={`[@media(min-height:640px)]:sticky overflow-hidden grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-2 h-[31rem] md:h-[26rem] lg:h-[calc(100vh-13rem)] lg:min-h-[26rem] lg:max-h-[40rem] shadow-[0_-12px_32px_rgba(0,0,0,0.35)] ${tone.card}`}
               >
-                Start Your Project
-                <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform duration-300" />
-              </button>
-            </div>
-
-            {/* Added a small philosophy list */}
-            <div className="hidden lg:block space-y-6">
-                <div className="flex items-center gap-4">
-                    <span className="text-[#829056] font-heading text-xl">01.</span>
-                    <span className="text-[#CBD2A4]/60 text-sm uppercase tracking-wider">Concept Development</span>
+                <div className={`overflow-hidden min-h-0 ${i % 2 ? 'md:order-last' : ''}`}>
+                  <motion.img variants={settle} src={service.image} alt={service.alt} className={`w-full h-full object-cover ${service.crop}`} />
                 </div>
-                <div className="flex items-center gap-4">
-                    <span className="text-[#829056] font-heading text-xl">02.</span>
-                    <span className="text-[#CBD2A4]/60 text-sm uppercase tracking-wider">Technical Detailing</span>
+                <div className="p-6 md:p-10 lg:p-16 flex flex-col justify-center">
+                  <motion.h2 variants={rise} className={`font-heading text-title ${tone.title}`}>{service.title}</motion.h2>
+                  <motion.span variants={draw} className={`block w-16 h-px my-4 lg:my-6 origin-left ${tone.line}`} aria-hidden />
+                  <motion.p variants={rise} className="max-w-md">{service.text}</motion.p>
                 </div>
-                <div className="flex items-center gap-4">
-                    <span className="text-[#829056] font-heading text-xl">03.</span>
-                    <span className="text-[#CBD2A4]/60 text-sm uppercase tracking-wider">Material Selection</span>
-                </div>
-                <div className="flex items-center gap-4">
-                    <span className="text-[#829056] font-heading text-xl">04.</span>
-                    <span className="text-[#CBD2A4]/60 text-sm uppercase tracking-wider">Project Management</span>
-                </div>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN: Grid of Services */}
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {services.map((service) => (
-                <div
-                  key={service.id}
-                  className={`
-                    group relative border border-[#CBD2A4]/10 bg-[#CBD2A4]/[0.02] flex flex-col justify-between p-8
-                    hover:bg-[#14110d] hover:border-[#829056]/30 transition-all duration-500
-                  `}
-                >
-                  {/* Top Row */}
-                  <div className="flex justify-between items-start mb-6">
-                    <span className="font-body text-xs text-[#CBD2A4]/40 group-hover:text-[#829056] transition-colors font-bold">
-                        {service.id}
-                    </span>
-                  </div>
-
-                  {/* Image Container */}
-                  <div className="relative w-full aspect-[4/3] overflow-hidden mb-6 [@media(hover:hover)]:grayscale group-hover:grayscale-0 transition-all duration-700 ease-out bg-black/20">
-                    <img 
-                      src={service.image} 
-                      alt={service.title}
-                      className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                    />
-                    {/* Hover tint */}
-                    <div className="absolute inset-0 bg-[#829056]/0 group-hover:bg-[#829056]/10 transition-colors duration-500" />
-                  </div>
-
-                  {/* Text Content */}
-                  <div>
-                    <h3 className="font-heading text-2xl text-[#CBD2A4] group-hover:text-white uppercase tracking-wide transition-colors mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-[#CBD2A4]/60 text-sm font-body leading-relaxed group-hover:text-[#CBD2A4]/80 transition-colors">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Added Bottom Footer/Philosophy Block */}
-            <div className="mt-16 pt-8 border-t border-[#CBD2A4]/10">
-              <h3 className="font-heading text-3xl text-white mb-4">Holistic Approach</h3>
-              <p className="text-[#CBD2A4]/60 text-sm font-body leading-loose max-w-2xl">
-                We believe that every detail matters. From the way light enters a room to the texture of the flooring underfoot, 
-                our comprehensive service ensures a cohesive and tranquil environment tailored to your lifestyle.
-              </p>
-            </div>
-          </div>
-
+              </motion.article>
+            );
+          })}
         </div>
+
+        <section className="py-20 lg:py-28 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <motion.div {...reveal}>
+            <h2 className="font-heading text-title text-white">Holistic Approach</h2>
+            <p className="mt-4 max-w-md text-[#CBD2A4]/80">
+              We believe that every detail matters. From the way light enters a room to the texture of the flooring
+              underfoot, our comprehensive service ensures a cohesive and tranquil environment tailored to your lifestyle.
+            </p>
+            <a
+              href="#Contact"
+              className="group inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full bg-[#CBD2A4] text-[#1c1812] hover:bg-white text-sm font-semibold transition-colors active:scale-95"
+            >
+              Start Your Project <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+          </motion.div>
+          {/* Steps down to the right on wide screens */}
+          <motion.ol {...sequence} className="grid gap-5 self-center">
+            {stages.map((stage, i) => (
+              <motion.li key={stage} variants={rise} style={{ '--step': i } as React.CSSProperties} className="flex items-baseline gap-5 md:ml-[calc(var(--step)*4rem)]">
+                <span className="font-heading lining-nums text-title text-[#a3b36d]">{i + 1}</span>
+                <span className="font-heading text-heading text-white">{stage}</span>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </section>
       </div>
     </div>
   );
