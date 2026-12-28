@@ -10,7 +10,7 @@ export default function Breadcrumbs({ parent, current }: BreadcrumbsProps) {
   const links = parent ? ['Home', parent] : ['Home'];
 
   return (
-    <nav aria-label="Breadcrumb" className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-20 md:pt-[88px] font-body text-sm">
+    <nav aria-label="Breadcrumb" className="max-w-[88rem] mx-auto px-6 md:px-12 lg:px-16 pt-20 md:pt-[88px] font-body text-sm">
       <ol className="flex items-center gap-2">
         {links.map((page) => (
           <li key={page} className="flex items-center gap-2">
