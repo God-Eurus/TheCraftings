@@ -59,7 +59,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
       {/* layoutRoot: the bar is fixed, so the gliding underline must ignore page scroll */}
       <motion.nav
         layoutRoot
-        className={`fixed w-full top-0 left-0 right-0 z-[60] transition-all duration-300 ease-in-out px-6 lg:px-16 
+        className={`[view-transition-name:nav] fixed w-full top-0 left-0 right-0 z-[60] transition-all duration-300 ease-in-out px-6 md:px-12 lg:px-16 
           ${isScrolled ? 'py-4' : 'py-6'}
           ${isScrolled && !isMobileMenuOpen ? 'bg-stone-950/80 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}
       >
@@ -124,7 +124,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
       {/* Mobile menu: unrolls from the top, under the bar. Kept outside <nav>, whose blur would trap a fixed child */}
       <div
         id="mobile-menu"
-        className={`lg:hidden fixed inset-0 z-[55] flex flex-col bg-[#1c1812] px-6 pt-24 pb-8 overflow-y-auto overscroll-contain
+        className={`[view-transition-name:menu] lg:hidden fixed inset-0 z-[55] flex flex-col bg-[#1c1812] px-6 md:px-12 pt-24 pb-8 overflow-y-auto overscroll-contain
           transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none
           ${isMobileMenuOpen ? '[clip-path:inset(0)]' : 'invisible [clip-path:inset(0_0_100%_0)]'}`}
       >
@@ -153,7 +153,7 @@ const Navigation = ({ currentPage, onNavigate }: NavigationProps) => {
 
         <div
           className={`mt-auto font-body text-sm ${isChristmas
-            ? `relative -mx-6 -mb-8 px-6 pt-5 pb-8 bg-[#2e281c] transition-transform duration-700 motion-reduce:transition-none ${isMobileMenuOpen ? '' : 'translate-y-16'}`
+            ? `relative -mx-6 md:-mx-12 -mb-8 px-6 md:px-12 pt-5 pb-8 bg-[#2e281c] transition-transform duration-700 motion-reduce:transition-none ${isMobileMenuOpen ? '' : 'translate-y-16'}`
             : 'pt-10'}`}
         >
           {isChristmas && <SnowBank color="#2e281c" scale={1.4} />}

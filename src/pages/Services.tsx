@@ -1,5 +1,6 @@
+import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { draw, reveal, rise, sequence, settle } from '../reveal';
 
@@ -58,14 +59,42 @@ const tones = [
   { card: 'bg-[#3a3226] text-[#e6e9d3]', title: 'text-white', line: 'bg-[#CBD2A4]' },
 ];
 
+// Shrinks back a little while the next card slides over it
+const ServiceCard = ({ service, i, progress }: { service: typeof services[number]; i: number; progress: MotionValue<number> }) => {
+  const tone = tones[i % tones.length];
+  const last = services.length - 1;
+  const calm = useReducedMotion();
+  const scale = useTransform(progress, [i / last, (i + 1) / last], [1, calm || i === last ? 1 : 0.94]);
+
+  return (
+    <motion.article
+      {...sequence}
+      style={{ top: `${84 + i * 10}px`, scale, transformOrigin: 'top' }}
+      className={`[@media(min-height:640px)]:sticky overflow-hidden grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-2 h-[31rem] md:h-[26rem] lg:h-[calc(100vh-13rem)] lg:min-h-[26rem] lg:max-h-[40rem] shadow-[0_-12px_32px_rgba(0,0,0,0.35)] ${tone.card}`}
+    >
+      <div className={`glow overflow-hidden min-h-0 ${i % 2 ? 'md:order-last' : ''}`}>
+        <motion.img variants={settle} src={service.image} alt={service.alt} className={`w-full h-full object-cover ${service.crop}`} />
+      </div>
+      <div className="p-6 md:p-10 lg:p-16 flex flex-col justify-center">
+        <motion.h2 variants={rise} className={`font-heading text-title ${tone.title}`}>{service.title}</motion.h2>
+        <motion.span variants={draw} className={`block w-16 h-px my-4 lg:my-6 origin-left ${tone.line}`} aria-hidden />
+        <motion.p variants={rise} className="max-w-md">{service.text}</motion.p>
+      </div>
+    </motion.article>
+  );
+};
+
 export default function Services() {
+  const stack = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stack, offset: ['start 84px', 'end end'] });
+
   return (
     <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] font-body text-copy selection:bg-[#829056] selection:text-white">
       <Breadcrumbs current="Services" />
 
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3">
+      <div className="max-w-[88rem] mx-auto px-6 md:px-12 lg:px-16 pt-3">
         <motion.header {...sequence} className="md:flex md:items-end md:justify-between md:gap-12">
-          <motion.h1 variants={rise} className="font-heading text-display text-white">Design That Resonates</motion.h1>
+          <motion.h1 variants={rise} className="md:shrink-0 font-heading text-display text-white">Design That Resonates</motion.h1>
           <motion.p variants={rise} className="max-w-md mt-3 md:mt-0">
             We offer more than design. We craft experiences through clarity, texture, intention, and thoughtful presence.
           </motion.p>
@@ -73,30 +102,11 @@ export default function Services() {
 
         {/* Each card sticks a little lower than the last, so the next one slides over it like a stack of samples.
             Very short screens skip the sticking, because a card would not fit */}
-        <div className="mt-8 grid gap-6">
-          {services.map((service, i) => {
-            const tone = tones[i % tones.length];
-            return (
-              <motion.article
-                key={service.title}
-                {...sequence}
-                style={{ top: `${84 + i * 10}px` }}
-                className={`[@media(min-height:640px)]:sticky overflow-hidden grid grid-rows-[1fr_auto] md:grid-rows-1 md:grid-cols-2 h-[31rem] md:h-[26rem] lg:h-[calc(100vh-13rem)] lg:min-h-[26rem] lg:max-h-[40rem] shadow-[0_-12px_32px_rgba(0,0,0,0.35)] ${tone.card}`}
-              >
-                <div className={`overflow-hidden min-h-0 ${i % 2 ? 'md:order-last' : ''}`}>
-                  <motion.img variants={settle} src={service.image} alt={service.alt} className={`w-full h-full object-cover ${service.crop}`} />
-                </div>
-                <div className="p-6 md:p-10 lg:p-16 flex flex-col justify-center">
-                  <motion.h2 variants={rise} className={`font-heading text-title ${tone.title}`}>{service.title}</motion.h2>
-                  <motion.span variants={draw} className={`block w-16 h-px my-4 lg:my-6 origin-left ${tone.line}`} aria-hidden />
-                  <motion.p variants={rise} className="max-w-md">{service.text}</motion.p>
-                </div>
-              </motion.article>
-            );
-          })}
+        <div ref={stack} className="mt-8 grid gap-6">
+          {services.map((service, i) => <ServiceCard key={service.title} service={service} i={i} progress={scrollYProgress} />)}
         </div>
 
-        <section className="py-20 lg:py-28 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <section className="py-16 md:py-20 lg:py-28 grid gap-10 md:grid-cols-2 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <motion.div {...reveal}>
             <h2 className="font-heading text-title text-white">Holistic Approach</h2>
             <p className="mt-4 max-w-md text-[#CBD2A4]/80">
@@ -113,7 +123,7 @@ export default function Services() {
           {/* Steps down to the right on wide screens */}
           <motion.ol {...sequence} className="grid gap-5 self-center">
             {stages.map((stage, i) => (
-              <motion.li key={stage} variants={rise} style={{ '--step': i } as React.CSSProperties} className="flex items-baseline gap-5 md:ml-[calc(var(--step)*4rem)]">
+              <motion.li key={stage} variants={rise} style={{ '--step': i } as React.CSSProperties} className="flex items-baseline gap-5 lg:ml-[calc(var(--step)*4rem)]">
                 <span className="font-heading lining-nums text-title text-[#a3b36d]">{i + 1}</span>
                 <span className="font-heading text-heading text-white">{stage}</span>
               </motion.li>

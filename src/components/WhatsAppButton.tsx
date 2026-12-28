@@ -6,8 +6,8 @@ const WhatsAppButton = () => {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       className="
-        fixed bottom-5 right-5
-        w-14 h-14
+        [view-transition-name:whatsapp] fixed bottom-4 right-4 md:bottom-5 md:right-5
+        w-12 h-12 md:w-14 md:h-14
         bg-[#25D366]
         rounded-full
         flex items-center justify-center
@@ -21,7 +21,7 @@ const WhatsAppButton = () => {
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
         alt="WhatsApp"
-        className="relative w-8 h-8"
+        className="relative w-7 h-7 md:w-8 md:h-8"
       />
     </a>
   );

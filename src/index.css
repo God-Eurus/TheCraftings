@@ -1,3 +1,64 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* A soft light on the edge of a photo or panel that slowly breathes, and brightens on hover.
+   Only opacity changes, so the browser never has to redraw it */
+@keyframes glow {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+@layer components {
+  .glow { position: relative; }
+
+  .glow::before,
+  .glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid #dfe8ad;
+    box-shadow: inset 0 0 24px rgba(214, 228, 150, 0.5);
+    opacity: 0.6;
+  }
+
+  .glow::before {
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .glow:hover::before { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glow::after { animation: glow 3.5s ease-in-out infinite alternate; }
+  }
+}
+
+/* Page changes: the new page is seen through an archway that rises from the floor and widens until you are inside,
+   while the old page sinks into the dark. The parts with a view-transition-name of their own stay where they are */
+@keyframes arch-open {
+  from { clip-path: inset(100% 38vw 0 38vw round 12vw 12vw 0 0); }
+  to { clip-path: inset(-28vw -10vw 0 -10vw round 60vw 60vw 0 0); } /* the curve has passed the screen's corners */
+}
+
+@keyframes arch-approach {
+  from { transform: scale(1.08); }
+}
+
+@keyframes arch-behind {
+  to { opacity: 0.25; transform: scale(1.05); }
+}
+
+::view-transition { background: #100d09; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: 0.95s cubic-bezier(0.7, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+  transform-origin: 50% 60%;
+}
+
+::view-transition-old(root) { animation-name: arch-behind; }
+::view-transition-new(root) { animation-name: arch-open, arch-approach; }

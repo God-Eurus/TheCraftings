@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { Scene } from '../components/Scroll';
 import { draw, reveal, rise, sequence, settle } from '../reveal';
 
 const facts = [
@@ -46,16 +47,16 @@ export default function About() {
   return (
     <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
       <Breadcrumbs current="About" />
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3 pb-24 font-body text-copy">
+      <div className="max-w-[88rem] mx-auto px-6 md:px-12 lg:px-16 pt-3 pb-24 font-body text-copy">
         {/* Opening: same frame as the project pages, with the founders in place of the project */}
-        <motion.div {...sequence} className="grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr]">
+        <motion.div {...sequence} className="grid gap-6 md:gap-x-10 lg:gap-x-16 md:grid-cols-[5fr_7fr] md:grid-rows-[auto_1fr]">
           <header>
             <motion.h1 variants={rise} className="font-heading text-display text-white">The Craftings Story</motion.h1>
             <motion.p variants={rise} className="max-w-md mt-3 lg:mt-5">Creating spaces that inspire, endure, and transcend the ordinary.</motion.p>
           </header>
           <motion.div
             variants={rise}
-            className="w-full overflow-hidden aspect-[4/5] md:aspect-square lg:aspect-[21/20] lg:max-h-[calc(100vh-11rem)] bg-white/5 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+            className="glow w-full overflow-hidden aspect-[4/5] lg:aspect-[21/20] lg:max-h-[calc(100vh-11rem)] bg-white/5 md:col-start-2 md:row-start-1 md:row-span-2"
           >
             <motion.img
               variants={settle}
@@ -64,7 +65,7 @@ export default function About() {
               className="w-full h-full object-cover object-[50%_45%]"
             />
           </motion.div>
-          <motion.dl {...sequence} className="lg:self-end text-sm border-b border-[#CBD2A4]/15">
+          <motion.dl {...sequence} className="md:self-end text-sm border-b border-[#CBD2A4]/15">
             {facts.map(([label, value]) => (
               <motion.div key={label} variants={rise} className="relative flex justify-between gap-6 py-3 xl:py-5">
                 <dt className="text-[#CBD2A4]/70">
@@ -77,7 +78,7 @@ export default function About() {
           </motion.dl>
         </motion.div>
 
-        <motion.section {...sequence} className="mt-20 lg:mt-28 grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
+        <motion.section {...sequence} className="mt-16 md:mt-20 lg:mt-28 grid gap-6 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
           <motion.h2 variants={rise} className="font-heading text-title text-white text-balance">Design has always been the language of their home.</motion.h2>
           <div className="grid gap-5 md:grid-cols-2 md:gap-10 text-[#CBD2A4]/80">
             <motion.p variants={rise}>
@@ -93,7 +94,7 @@ export default function About() {
           </div>
         </motion.section>
 
-        <section className="mt-20 lg:mt-28">
+        <section className="mt-16 md:mt-20 lg:mt-28">
           <motion.div {...reveal} className="md:flex md:items-end md:justify-between md:gap-12">
             <h2 className="font-heading text-title text-white">What We Believe</h2>
             <p className="max-w-sm mt-3 md:mt-0 text-[#CBD2A4]/80">
@@ -103,7 +104,7 @@ export default function About() {
           <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-6 lg:gap-4">
             {principles.map((item, i) => (
               <motion.div key={item.title} {...sequence} variants={cardSteps(i)} className="group flex items-center gap-5 md:block">
-                <motion.div variants={rise} className="w-2/5 md:w-full shrink-0 aspect-[3/4] lg:aspect-[4/5] overflow-hidden bg-white/5">
+                <motion.div variants={rise} className="glow w-2/5 md:w-full shrink-0 aspect-[3/4] lg:aspect-[4/5] overflow-hidden bg-white/5">
                   <motion.div variants={settle} className="w-full h-full">
                     <img
                       src={item.image}
@@ -122,7 +123,8 @@ export default function About() {
           </div>
         </section>
 
-        <section ref={quote} className="relative isolate overflow-hidden mt-20 lg:mt-28 px-6 py-20 lg:py-28">
+        <Scene enter>
+        <section ref={quote} className="relative isolate overflow-hidden mt-16 md:mt-20 lg:mt-28 px-6 py-20 lg:py-28">
           {/* Taller than the section, so it can drift behind the quote as the page scrolls */}
           <motion.img style={{ y: drift }} src="/images/IMG_3733.jpg" alt="" loading="lazy" className="absolute inset-x-0 -top-[15%] -z-10 w-full h-[130%] object-cover object-[50%_60%]" />
           <div className="absolute inset-0 -z-10 bg-[#14110d]/75" />
@@ -131,6 +133,7 @@ export default function About() {
             resonate with clarity, comfort, and timeless elegance.”
           </motion.blockquote>
         </section>
+        </Scene>
 
         <motion.section {...reveal} className="mt-14 lg:mt-20 md:flex md:items-center md:justify-between md:gap-12">
           <div>

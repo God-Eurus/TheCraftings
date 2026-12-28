@@ -45,14 +45,14 @@ export default function Contact() {
   return (
     <div className="w-full min-h-screen bg-[#1c1812] text-[#CBD2A4] selection:bg-[#829056] selection:text-white">
       <Breadcrumbs current="Contact" />
-      <div className="max-w-[88rem] mx-auto px-6 lg:px-16 pt-3 pb-24 font-body text-copy grid gap-10 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
+      <div className="max-w-[88rem] mx-auto px-6 md:px-12 lg:px-16 pt-3 pb-24 font-body text-copy grid gap-10 lg:gap-x-16 lg:grid-cols-[5fr_7fr]">
         <motion.div {...sequence} className="flex flex-col">
           <motion.h1 variants={rise} className="font-heading text-display text-white">Get In Touch</motion.h1>
           <motion.p variants={rise} className="max-w-md mt-3 lg:mt-5">
             Ready to transform your space? Fill out the form and we'll get back to you within 24 hours to schedule your
             complimentary consultation.
           </motion.p>
-          <motion.dl {...sequence} className="mt-8 lg:mt-auto text-sm border-b border-[#CBD2A4]/15 [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 xl:[&>div]:py-4 [&>div]:border-t [&>div]:border-[#CBD2A4]/15 [&_dt]:text-[#CBD2A4]/70 [&_dd]:text-right [&_dd]:text-white [&_dd]:leading-6 [&_a]:transition-colors hover:[&_a]:text-[#CBD2A4]">
+          <motion.dl {...sequence} className="mt-8 lg:mt-auto text-sm border-b border-[#CBD2A4]/15 md:grid md:grid-cols-2 md:gap-x-10 lg:block [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 xl:[&>div]:py-4 [&>div]:border-t [&>div]:border-[#CBD2A4]/15 [&_dt]:text-[#CBD2A4]/70 [&_dd]:text-right [&_dd]:text-white [&_dd]:leading-6 [&_a]:transition-colors hover:[&_a]:text-[#CBD2A4]">
             <motion.div variants={rise}>
               <dt>Phone</dt>
               <dd>
@@ -75,7 +75,7 @@ export default function Contact() {
           </motion.dl>
         </motion.div>
 
-        <motion.form {...sequence} onSubmit={handleSubmit} className="bg-[#14110d] p-6 md:p-10 grid md:grid-cols-2 gap-x-8 gap-y-6 md:gap-y-8">
+        <motion.form {...sequence} onSubmit={handleSubmit} className="glow bg-[#14110d] p-6 md:p-10 grid md:grid-cols-2 gap-x-8 gap-y-6 md:gap-y-8">
           <motion.div variants={rise}>
             <label htmlFor="name" className={label}>Full name *</label>
             <input type="text" id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={field} />

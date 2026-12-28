@@ -13,13 +13,12 @@ export function Snow() {
 
     let width = 0;
     let height = 0;
+    // Drawn at normal, not retina, resolution: soft flakes need no more, and it keeps phones smooth
     const resize = () => {
-      const scale = Math.min(window.devicePixelRatio, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width * scale;
-      canvas.height = height * scale;
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      canvas.width = width;
+      canvas.height = height;
     };
     resize();
     window.addEventListener('resize', resize);
@@ -57,7 +56,7 @@ export function Snow() {
   }, [calm]);
 
   if (calm) return null;
-  return <canvas ref={ref} className="fixed inset-0 z-[58] w-full h-full pointer-events-none" aria-hidden />;
+  return <canvas ref={ref} className="[view-transition-name:snow] fixed inset-0 z-[58] w-full h-full pointer-events-none" aria-hidden />;
 }
 
 // [left %, height in px]

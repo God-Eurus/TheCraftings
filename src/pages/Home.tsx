@@ -3,6 +3,7 @@ import { animate, motion, AnimatePresence, useInView, useMotionValue, useReduced
 import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import Hero from '../components/Hero';
 import LightSwitch from '../components/LightSwitch';
+import { Drift, Scene } from '../components/Scroll';
 import { reveal, rise, sequence, unveil } from '../reveal';
 
 interface HomeProps {
@@ -35,13 +36,13 @@ const staggerContainer = {
   }
 };
 
-const AtelierPage = ({ onNavigate }: HomeProps) => {
+const AtelierPage = ({ onNavigate, arrived }: HomeProps & { arrived: boolean }) => {
   return (
-    <div className="bg-[#1c1812] min-h-screen font-sans text-[#CBD2A4] overflow-x-hidden selection:bg-[#829056] selection:text-white">
+    <div className="bg-[#1c1812] min-h-screen font-sans text-[#CBD2A4] overflow-x-clip selection:bg-[#829056] selection:text-white">
       
 
-      <Hero onNavigate={onNavigate} />
-      <LightSwitch />
+      <Scene leave><Hero onNavigate={onNavigate} arrived={arrived} /></Scene>
+      <Scene enter leave><LightSwitch /></Scene>
       <ScrollStrip />
       <ServicesSection />
       <SelectedWorks onNavigate={onNavigate} />
@@ -62,7 +63,7 @@ const ScrollStrip = () => {
   const x = useTransform(scrollYProgress, [0, 1], calm ? ['0%', '0%'] : ['0%', '-35%']);
 
   return (
-    <div ref={ref} className="overflow-hidden border-b border-[#CBD2A4]/15 py-6 lg:py-8" aria-hidden>
+    <div ref={ref} className="relative bg-[#1c1812] overflow-hidden border-b border-[#CBD2A4]/15 py-6 lg:py-8" aria-hidden>
       <motion.div style={{ x }} className="flex w-max font-heading italic text-heading text-[#CBD2A4]/70 whitespace-nowrap">
         {[...strip, ...strip].map((word, i) => (
           <span key={i} className="flex items-center">
@@ -103,7 +104,7 @@ const ServicesSection = () => {
   const shown = hovered ?? open ?? 0;
 
   return (
-    <section className="py-24 lg:py-32 px-6 lg:px-16 max-w-7xl mx-auto">
+    <section className="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto">
       <div className="grid lg:grid-cols-[1fr_24rem] gap-16 xl:gap-24">
         <div className="flex flex-col justify-between gap-10">
           <motion.h2 {...reveal} className="font-heading text-title text-white">Design Disciplines</motion.h2>
@@ -138,10 +139,12 @@ const ServicesSection = () => {
                       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="pb-8 max-w-xl font-body text-copy">
+                      <div className="pb-8 font-body text-copy md:grid md:grid-cols-2 md:gap-10 lg:block lg:max-w-xl">
+                        <div>
                         <p className="text-white">{service.desc}</p>
                         <p className="text-[#CBD2A4]/80 mt-3">{service.details}</p>
-                        <img src={service.image} alt="" loading="lazy" className="lg:hidden w-full aspect-[4/3] object-cover mt-6" />
+                        </div>
+                        <img src={service.image} alt="" loading="lazy" className="lg:hidden w-full aspect-[4/3] object-cover mt-6 md:mt-0" />
                       </div>
                     </motion.div>
                   )}
@@ -152,7 +155,7 @@ const ServicesSection = () => {
         </div>
 
         <motion.div {...sequence} className="hidden lg:block relative min-h-[30rem]" aria-hidden>
-          <motion.div variants={unveil} className="absolute inset-0 overflow-hidden">
+          <motion.div variants={unveil} className="glow absolute inset-0 overflow-hidden">
           {services.map((service, idx) => (
             <img
               key={service.image}
@@ -197,14 +200,14 @@ const CountUp = ({ to, unit }: { to: number; unit: string }) => {
 const SelectedWorks = ({ onNavigate }: HomeProps) => {
   return (
     // Contrast BG: #14110d
-    <section className="py-24 bg-[#14110d] relative z-10">
-      <div className="px-6 lg:px-16 max-w-7xl mx-auto">
+    <section className="py-16 md:py-24 bg-[#14110d] relative z-10">
+      <div className="px-6 md:px-12 lg:px-16 max-w-7xl mx-auto">
         <motion.div 
            initial="hidden"
            whileInView="visible"
            viewport={{ once: true }}
            variants={fadeInUp}
-           className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16"
+           className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16"
         >
           <h2 className="font-heading text-title text-white">Selected Works</h2>
           <button onClick={() => onNavigate('Portfolio')} className="flex items-center gap-2 text-sm font-body uppercase tracking-widest text-[#CBD2A4]/70 hover:text-white transition-colors mt-4 md:mt-0">
@@ -220,11 +223,12 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
-          className="grid md:grid-cols-2 gap-12 mb-24 items-center group"
+          className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16 md:mb-24 items-center group"
         >
           {/* CHANGED: Added max-w-md and mx-auto to constrain width and center */}
-          <motion.a href="#Portfolio/2" aria-label="The 17:17 Store" variants={unveil} className="block overflow-hidden relative max-w-md mx-auto w-full">
+          <motion.a href="#Portfolio/2" aria-label="The 17:17 Store" variants={unveil} className="glow block overflow-hidden max-w-md mx-auto w-full">
             {/* LOCAL VIDEO 1 */}
+            <Drift>
             <video
               autoPlay
               loop
@@ -236,13 +240,14 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
               {/* Ensure "project-1.mp4" exists in your public/videos folder */}
               <source src="/videos/video1.mp4" type="video/mp4" />
             </video>
+            </Drift>
             <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
           </motion.a>
 
-          <motion.div variants={fadeInUp} className="md:pl-8">
+          <motion.div variants={fadeInUp} className="lg:pl-8">
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Commercial</span>
-            <h3 className="font-heading text-white text-heading mt-3 mb-6">The 17:17 Store</h3>
-            <p className="font-body text-copy text-[#CBD2A4]/70 mb-8 max-w-md">
+            <h3 className="font-heading text-white text-heading mt-3 mb-4 md:mb-6">The 17:17 Store</h3>
+            <p className="font-body text-copy text-[#CBD2A4]/70 mb-6 md:mb-8 max-w-md line-clamp-5 md:line-clamp-none">
               From blank canvas to vintage chic. This transformation started from the ground up with essential civil work and deep dives into multiple moodboards. We took a unique approach by using the boutique’s own fabrics for the interior styling, weaving the brand's identity directly into the room. <br/>By upgrading the floors and walls and installing grand, sweeping curtains, we successfully tricked the eye making the space feel significantly larger and more majestic. The result is a grand, vintage inspired home for fashion.
             </p>
             <button onClick={() => onNavigate('Portfolio/2')} className="flex items-center gap-2 text-sm border-b border-[#CBD2A4]/20 text-[#CBD2A4] pb-1 transition-all hover:border-[#829056]">
@@ -259,12 +264,12 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
            whileInView="visible"
            viewport={{ once: true, margin: "-100px" }}
            variants={staggerContainer}
-           className="grid md:grid-cols-2 gap-12 items-center group"
+           className="grid md:grid-cols-2 gap-8 md:gap-12 items-center group"
         >
-          <motion.div variants={fadeInUp} className="order-2 md:order-1 md:pr-8 md:text-right flex flex-col items-start md:items-end">
+          <motion.div variants={fadeInUp} className="order-2 md:order-1 lg:pr-8 lg:text-right flex flex-col items-start lg:items-end">
             <span className="text-xs font-body tracking-widest uppercase text-[#829056]">Residential</span>
-            <h3 className="font-heading text-white text-heading mt-3 mb-6">The Mathur's Apartment</h3>
-            <p className="font-body text-copy text-[#CBD2A4]/70 mb-8 max-w-md">
+            <h3 className="font-heading text-white text-heading mt-3 mb-4 md:mb-6">The Mathur's Apartment</h3>
+            <p className="font-body text-copy text-[#CBD2A4]/70 mb-6 md:mb-8 max-w-md line-clamp-5 md:line-clamp-none">
   Welcome to The Mathur's Apartment, a 3BHK where we ditched the "standard" look for 100% custom design.
   <br />
 
@@ -285,8 +290,9 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
           </motion.div>
           
           {/* CHANGED: Added max-w-md and mx-auto to constrain width and center */}
-          <motion.a href="#Portfolio/1" aria-label="The Mathur's Apartment" variants={unveil} className="order-1 md:order-2 block overflow-hidden relative max-w-md mx-auto w-full">
+          <motion.a href="#Portfolio/1" aria-label="The Mathur's Apartment" variants={unveil} className="glow order-1 md:order-2 block overflow-hidden max-w-md mx-auto w-full">
              {/* LOCAL VIDEO 2 */}
+             <Drift>
              <video
               autoPlay
               loop
@@ -298,6 +304,7 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
               {/* Ensure "project-2.mp4" exists in your public/videos folder */}
               <source src="/videos/video2.mp4" type="video/mp4" />
             </video>
+             </Drift>
              <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
           </motion.a>
         </motion.div>
@@ -307,10 +314,10 @@ const SelectedWorks = ({ onNavigate }: HomeProps) => {
           whileInView="visible"
           viewport={{ once: true }}
           variants={fadeInUp}
-          className="grid grid-cols-3 gap-4 md:gap-12 mt-20 md:mt-24 pt-10 border-t border-[#CBD2A4]/15 text-center"
+          className="grid grid-cols-3 gap-4 md:gap-12 mt-14 md:mt-24 pt-10 border-t border-[#CBD2A4]/15 text-center"
         >
           {stats.map(({ number, unit, label }) => (
-            <div key={label} className="flex flex-col-reverse gap-2">
+            <div key={label} className="flex flex-col-reverse justify-end gap-2">
               <dt className="font-body text-xs md:text-sm text-[#CBD2A4]/70">{label}</dt>
               <dd className="font-heading lining-nums text-title text-white"><CountUp to={number} unit={unit} /></dd>
             </div>
@@ -350,8 +357,8 @@ const ProcessSection = () => {
   const { scrollYProgress } = useScroll({ target: list, offset: ['start 0.85', 'end 0.55'] });
 
   return (
-    <section className="py-24 lg:py-32 max-w-7xl mx-auto px-6 lg:px-16">
-      <motion.h2 {...reveal} className="font-heading lining-nums text-white text-title mb-14 md:mb-20">The Methodology</motion.h2>
+    <section className="py-16 md:py-24 lg:py-32 max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+      <motion.h2 {...reveal} className="font-heading lining-nums text-white text-title mb-10 md:mb-20">The Methodology</motion.h2>
       <div ref={list} className="relative">
         <div className="absolute left-[7px] top-2 bottom-0 w-px md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:w-auto md:h-px bg-[#CBD2A4]/20">
           <motion.div style={{ scaleX: scrollYProgress }} className="hidden md:block h-full bg-[#CBD2A4] origin-left" />
